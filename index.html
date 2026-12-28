@@ -18,14 +18,32 @@ html{scroll-behavior:smooth}body{background:#0A0A0A;color:#fff;font-family:Inter
 .filter-btn.active{background:#FF5E00;color:#fff;border-color:#FF5E00}
 .faq-content{max-height:0;overflow:hidden;transition:max-height .4s ease}.faq-item.open .faq-content{max-height:300px}.faq-item.open .faq-icon{transform:rotate(45deg)}
 @keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.whatsapp-pulse{animation:pulseGreen 2s infinite}
+.【entity-whatsapp¦canonical_name=WhatsApp】-pulse{animation:pulseGreen 2s infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.floaty{animation:floaty 3s ease-in-out infinite}
 .chat-scroll::-webkit-scrollbar{width:5px}.chat-scroll::-webkit-scrollbar-thumb{background:#FF5E00;border-radius:10px}
 input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{border-color:#FF5E00!important;box-shadow:0 0 0 3px rgba(255,94,0,.2)}
 .hero-bg{background:radial-gradient(circle at 80% 20%,rgba(255,94,0,.25),transparent 40%),radial-gradient(circle at 10% 90%,rgba(255,94,0,.15),transparent 40%),#0A0A0A}
 .quick-btn{border:1px solid rgba(255,94,0,.6);color:#FF5E00;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;transition:.2s;background:rgba(255,94,0,.08)}
 .quick-btn:hover{background:#FF5E00;color:#fff}
+.quick-btn.rep{background:#FF5E00;color:#fff}
 </style>
+<!-- Tawk.to Live Chat - Connected to Lexi -->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+window.beluxeRepStatus='offline';
+Tawk_API.onLoad=function(){try{Tawk_API.hideWidget();window.beluxeRepStatus=Tawk_API.getStatus();}catch(e){}};
+Tawk_API.onStatusChange=function(status){window.beluxeRepStatus=status;if(window.updateLexiStatus)updateLexiStatus();};
+Tawk_API.onChatMinimized=function(){try{Tawk_API.hideWidget();}catch(e){}};
+Tawk_API.onChatEnded=function(){try{Tawk_API.hideWidget();}catch(e){}};
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b31b64e8331e403d2e687c6/default';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
 </head>
 <body>
 
@@ -147,7 +165,6 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{borde
 <div id="lightbox" class="fixed inset-0 bg-black/95 z-[100] hidden items-center justify-center p-5" onclick="this.classList.add('hidden');this.classList.remove('flex')">
 <img id="lightboxImg" class="max-h-[85vh] rounded-2xl shadow-[0_0_40px_rgba(255,94,0,.5)]"></div>
 
-<!-- FLOATING WIDGETS -->
 <div class="fixed bottom-5 left-5 z-[90] flex flex-col gap-3 items-start">
 <div id="lexiWindow" class="hidden w-[92vw] max-w-[390px] h-[580px] max-h-[78vh] bg-[#111] border border-orange-500/40 rounded-3xl overflow-hidden shadow-[0_0_35px_rgba(255,94,0,.45)] flex-col">
 <div class="bg-black p-4 flex items-center gap-3 border-b border-white/10">
@@ -165,7 +182,6 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{borde
 <button onclick="toggleLexi()" class="flex items-center gap-2 bg-black border-2 border-[#FF5E00] text-white pl-2 pr-5 py-2 rounded-full font-bold shadow-[0_0_25px_rgba(255,94,0,.6)] hover:scale-105 transition">
 <span class="w-10 h-10 bg-[#FF5E00] rounded-full flex items-center justify-center text-lg">💬</span> Chat with Lexi
 </button>
-<a href="https://wa.me/2347049186330" target="_blank" class="whatsapp-pulse w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center text-3xl text-white hover:scale-110 transition"><i class="fa-brands fa-whatsapp"></i></a>
 </div>
 
 <script>
@@ -198,8 +214,8 @@ const FAQS=[
 ["How long does a project take?","Graphics: 2-5 days. Websites: 7-14 days. Video/Motion: 3-7 days. Branding: 7-10 days. Rush delivery available."],
 ["How many revisions do I get?","Starter: 2 revisions. Growth/Pro & Enterprise: generous revisions until satisfied within scope."],
 ["How do I pay?","Bank transfer (NGN) & international (USD). 50-70% deposit to start, balance on delivery."],
-["Do you deliver printing nationwide?","Yes, Lagos printing with delivery across Nigeria. Fee depends on location/quantity."],
-["Can I order through Lexi?","Yes! Click Chat with Lexi and tap Order Now."]];
+["Do you deliver printing nationwide?","Yes, Lagos printing with delivery across Nigeria."],
+["Can I talk to a real person?","Yes! Open Lexi and tap Talk to Representative. If we're online, you'll chat live with us."]];
 
 document.getElementById('servicesGrid').innerHTML=SERVICES.map(s=>`<div class="glow-card rounded-3xl p-7 reveal"><div class="w-14 h-14 bg-orange-500/10 text-[#FF5E00] rounded-2xl flex items-center justify-center text-2xl"><i class="fa-solid ${s[0]}"></i></div><h3 class="text-xl font-bold mt-5">${s[1]}</h3><p class="text-gray-400 text-sm mt-2">${s[2]}</p><p class="text-[#FF5E00] text-xs font-bold mt-4">${s[3]}</p><button onclick="orderService('${s[1]}')" class="btn-orange px-5 py-2.5 rounded-full text-sm font-bold mt-5">Order Service →</button></div>`).join('');
 document.getElementById('qService').innerHTML='<option value="">Select Service Needed *</option>'+SERVICES.map(s=>`<option>${s[1]}</option>`).join('');
@@ -226,22 +242,34 @@ try{await sendEmail('New Quote Request - Beluxe Creatives',`Name: ${qName.value}
 msg.innerHTML='✅ <b>Success!</b> Sent to beluxecreatives@gmail.com. We reply within 24 hours.';msg.className='text-sm mt-4 text-center text-green-400';e.target.reset();}
 catch(err){msg.textContent='Error. Email beluxecreatives@gmail.com or call +234 704 918 6330.';msg.className='text-sm mt-4 text-center text-red-400';}};
 
-/* ============ LEXI SUPER ASSISTANT ============ */
+/* LEXI + LIVE REPRESENTATIVE */
 let chatHistory=[],flow=null,step=0,data={};
-function lagosHour(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Lagos'})).getHours();}
-function isOffline(){const h=lagosHour();return h>=22||h<7;}
+function repOnline(){try{return (window.Tawk_API&&Tawk_API.getStatus&&Tawk_API.getStatus()==='online')||window.beluxeRepStatus==='online';}catch(e){return window.beluxeRepStatus==='online';}}
+function updateLexiStatus(){const el=document.getElementById('lexiStatus');if(!el)return;
+ el.innerHTML=repOnline()?'🟢 Representative Online • Lexi Assistant':'● Lexi Online • Team Offline';
+ el.className='text-xs '+(repOnline()?'text-green-400':'text-orange-400');}
+function connectToRep(){
+ if(repOnline()){
+  addMsg('lexi',`🟢 <b>One of our representatives is online now.</b><br>Connecting you live... Please wait a second 👤`);
+  setTimeout(()=>{toggleLexi(true);try{Tawk_API.showWidget();Tawk_API.maximize();}catch(e){}},900);
+  return null;
+ }else{
+  flow='lead';step=1;data={};
+  return `Our representatives are <b>offline right now</b> 🌙<br><br>But I can help you here, take your order, or collect your number for a callback.<br><br>For a callback, what's your <b>full name</b>?<br><br><span class="text-gray-400 text-xs">Is it very critical/urgent? Type <b>urgent</b> and I'll give you WhatsApp.</span>`;
+ }
+}
 function showQuick(list){
  const q=document.getElementById('quickReplies');
- const items=list||["💰 See Pricing","🧮 Price Calculator","🛒 Order Now","📅 Book Consultation","🖼️ Show Portfolio","❓ FAQ","📞 Contact Us","💬 WhatsApp"];
- q.innerHTML=items.map(i=>`<button class="quick-btn" onclick="quickSend(this.innerText)">${i}</button>`).join('');
+ const items=list||["👤 Talk to Representative","💰 See Pricing","🧮 Price Calculator","🛒 Order Now","📅 Book Consultation","🖼️ Show Portfolio","❓ FAQ","📞 Contact Us"];
+ q.innerHTML=items.map(i=>`<button class="quick-btn ${i.includes('Representative')?'rep':''}" onclick="quickSend(this.innerText)">${i}</button>`).join('');
 }
 function quickSend(text){document.getElementById('chatInput').value=text.replace(/^[^\w]+/,'').trim();sendChat();}
-function toggleLexi(){const w=document.getElementById('lexiWindow');const open=w.classList.contains('hidden');w.classList.toggle('hidden',!open);w.classList.toggle('flex',open);
- document.getElementById('lexiStatus').innerHTML=isOffline()?'🌙 Team Offline • Lexi is here':'● Online • Beluxe Assistant';
+function toggleLexi(forceClose){const w=document.getElementById('lexiWindow');const open=forceClose?false:w.classList.contains('hidden');w.classList.toggle('hidden',!open);w.classList.toggle('flex',open);
+ updateLexiStatus();
  if(open&&chatHistory.length===0){showQuick();
-  addMsg('lexi',isOffline()
-   ?`Hi 👋 I'm <b>Lexi</b> 🌙<br><br>Our team is offline right now (Lagos night time), but I can still help you, take your order, calculate price, or <b>collect your number for a morning callback</b>.<br><br>Tap a button below or type your question 👇`
-   :`Hi 👋 I'm <b>Lexi</b>, your Beluxe Creatives assistant!<br><br>I can calculate prices, take orders, book consultations, show portfolio & answer FAQs.<br><br>Tap a button below or ask me anything 👇`);
+  addMsg('lexi',repOnline()
+   ?`Hi 👋 I'm <b>Lexi</b> from Beluxe Creatives!<br><br>🟢 <b>Good news:</b> One of our representatives is <b>online now</b>. I can help you instantly, or tap <b>👤 Talk to Representative</b> to speak to them live.<br><br>What would you like to create today?`
+   :`Hi 👋 I'm <b>Lexi</b> from Beluxe Creatives!<br><br>Our team is offline right now, but I can calculate prices, take orders, book consultations, or collect your number for a callback.<br><br>Tap a button below 👇`);
  }}
 function addMsg(who,html){const box=document.getElementById('chatBox');const d=document.createElement('div');
  d.className=who==='user'?'ml-auto bg-[#FF5E00] text-white rounded-2xl rounded-br-sm px-4 py-3 max-w-[85%] w-fit':'mr-auto bg-[#222] rounded-2xl rounded-bl-sm px-4 py-3 max-w-[88%] w-fit leading-relaxed';
@@ -252,83 +280,75 @@ async function sendChat(){const inp=document.getElementById('chatInput');const t
 
 async function lexiReply(text){
  const t=text.toLowerCase();
- // Active flows first
  if(flow==='order')return handleOrder(text);
  if(flow==='calc')return handleCalc(text);
  if(flow==='book')return handleBook(text);
- if(flow==='lead')return handleLead(text);
- // Urgent
- if(/complaint|urgent|refund|payment.*(fail|problem)|manager|human|owner|angry|scam|not happy|disappointed/.test(t)){
-  sendEmail('[URGENT ISSUE] Customer Needs Owner Attention','URGENT ALERT\nMessage: '+text+'\n\nTranscript:\n'+chatHistory.join('\n')).catch(()=>{});
-  return `I'm so sorry 🙏 I've <b>immediately notified the owner</b> with an urgent email + transcript.<br><br>Call <b>+234 704 918 6330</b> / <b>+234 808 931 6506</b> for fastest help.<br><br>Share your name & phone here and they'll call you back.`;}
- // WhatsApp handoff (7)
- if(/whatsapp/.test(t))return `Sure! Tap below to continue on WhatsApp 💬<br><br><a href="https://wa.me/2347049186330?text=Hi%20Beluxe%20Creatives,%20I%20came%20from%20your%20website" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">Open WhatsApp →</a><br><br>Or keep chatting with me here, I can take your order too 🧡`;
- // Portfolio helper (5)
- if(/portfolio|show.*(work|example)|previous work|samples/.test(t)){
+ if(flow==='lead'&&!/urgent|critical|whatsapp/.test(t))return handleLead(text);
+ // Critical -> WhatsApp only here
+ if(/urgent|critical|emergency|complaint|refund|scam|angry|not happy/.test(t)){
+  sendEmail('[URGENT ISSUE] Customer Needs Owner Attention','URGENT ALERT\nMessage: '+text+'\nRep Online: '+repOnline()+'\n\nTranscript:\n'+chatHistory.join('\n')).catch(()=>{});
+  flow=null;
+  return `I'm so sorry 🙏 This sounds critical, so I've <b>alerted the owner by email</b> immediately.<br><br>${repOnline()?'🟢 A representative is online — tap <b>Talk to Representative</b> below for live help.<br><br>':''}For fastest urgent help, reach us on WhatsApp:<br><br><a href="https://wa.me/2347049186330?text=URGENT:%20Hi%20Beluxe,%20I%20need%20urgent%20help" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">💬 WhatsApp Urgent Support →</a><br><br>Or call <b>+234 704 918 6330</b>`;}
+ // Talk to representative / human
+ if(/representative|talk to.*(human|person|rep|agent|someone|owner|manager)|live chat|real person/.test(t))return connectToRep();
+ if(/whatsapp/.test(t))return `Is it urgent/critical? If yes, type <b>urgent</b> and I'll connect you on WhatsApp.<br><br>For normal questions, I can help here instantly, or tap <b>👤 Talk to Representative</b> ${repOnline()?'— they are 🟢 online now!':'when they come online.'}`;
+ if(/portfolio|show.*(work|example)|samples/.test(t)){
   let f='all',label='all our work';
   if(/web|website/.test(t)){f='web';label='Web Creation';}else if(/graphic|logo|flyer/.test(t)){f='graphics';label='Graphics';}
   else if(/video|motion/.test(t)){f='video';label='Video / Motion';}else if(/brand/.test(t)){f='branding';label='Branding';}
   else if(/print|merch/.test(t)){f='print';label='Print';}
   setFilter(f);setTimeout(()=>document.getElementById('portfolio').scrollIntoView({behavior:'smooth'}),400);
-  return `Opening our <b>${label}</b> portfolio for you 🖼️ Scrolling you there now...<br><br>Tap any image to view it big. Like what you see? Tap <b>Order Now</b> below.`;}
- // Calculator start (2)
- if(/calculator|calculate|estimate|quote me/.test(t)){flow='calc';step=1;data={};showQuick(["1. Graphics","2. Web","3. Video","4. Motion","5. Branding","6. Printing"]);
-  return `🧮 <b>Instant Price Calculator</b><br><br>Which service?<br>1. Graphics Design<br>2. Web Creation<br>3. Video Editing<br>4. Motion Graphics<br>5. Branding<br>6. Printing<br><br>Reply with a number.`;}
- // Booking start (4)
- if(/book|consultation|appointment|schedule.*call|free call/.test(t)){flow='book';step=1;data={};return `📅 <b>Book a Free Consultation</b><br><br>What's your <b>full name</b>?`;}
- // Lead capture (6)
- if(/call me back|callback|leave.*number|offline/.test(t)||(isOffline()&&/contact|talk|call/.test(t))){flow='lead';step=1;data={};return `🌙 No problem! Leave your details and our team will call you in the morning.<br><br>What's your <b>full name</b>?`;}
- // Order start
+  return `Opening our <b>${label}</b> portfolio 🖼️ Scrolling you there now...`;}
+ if(/calculator|calculate|estimate/.test(t)){flow='calc';step=1;data={};showQuick(["1. Graphics","2. Web","3. Video","4. Motion","5. Branding","6. Printing"]);
+  return `🧮 <b>Instant Price Calculator</b><br><br>1. Graphics<br>2. Web<br>3. Video<br>4. Motion<br>5. Branding<br>6. Printing<br><br>Reply with a number.`;}
+ if(/book|consultation|appointment/.test(t)){flow='book';step=1;data={};return `📅 <b>Book a Free Consultation</b><br><br>What's your <b>full name</b>?`;}
+ if(/call me back|callback|leave.*number/.test(t)){flow='lead';step=1;data={};return `🌙 What's your <b>full name</b> for the callback?`;}
  if(/order|buy|hire|start.*project/.test(t)){flow='order';step=1;data={};return `Great choice! 🧡 <b>Step 1 of 4:</b> What's your <b>full name</b>?`;}
- // FAQ brain (3)
- if(/how long|turnaround|delivery time|when.*ready|duration/.test(t))return `⏱️ <b>Turnaround Times:</b><br>🎨 Graphics: 2-5 days<br>💻 Website: 7-14 days<br>🎬 Video/Motion: 3-7 days<br>💎 Branding: 7-10 days<br>👕 Printing: 3-7 days + delivery<br><br>Rush delivery available. Need it fast? Tell me your deadline.`;
- if(/revision|change|correction/.test(t))return `✏️ <b>Revisions:</b><br>Starter: 2 revisions<br>Growth/Pro & Enterprise: generous revisions until you're happy within scope.<br><br>We don't stop until it looks Beluxe 🧡`;
- if(/pay|payment|deposit|transfer|bank|installment/.test(t))return `💳 <b>Payment:</b><br>• Bank transfer (NGN) & international (USD)<br>• <b>50-70% deposit</b> to start<br>• Balance on delivery<br><br>We send official invoice + account details after your order.`;
- if(/deliver|shipping|outside lagos|abroad|international|nationwide/.test(t))return `🚚 <b>Delivery:</b><br>Printing delivered nationwide across Nigeria. Digital work (design/web/video) delivered worldwide online.<br><br>Yes, we work with clients abroad too 🌍 Pricing in $ available.`;
- if(/faq|questions/.test(t))return `❓ Ask me anything:<br>• "How long does it take?"<br>• "How do I pay?"<br>• "How many revisions?"<br>• "Do you deliver outside Lagos?"<br>• "How much?"<br><br>Or tap <b>Price Calculator</b> for an instant estimate.`;
- // Pricing / services / contact
- if(/price|cost|how much|pricing|package/.test(t))return `💰 <b>Packages:</b><br>🟠 Starter: ₦75,000 / $50<br>🟠 Growth/Pro: ₦250,000 / $165 ⭐<br>🟠 Enterprise: ₦750,000 / $500<br><br>Want exact price for YOUR project? Tap <b>🧮 Price Calculator</b> below.`;
- if(/service|what.*do|offer/.test(t))return `🎨 <b>Our 6 Services:</b><br>1. Graphics Design<br>2. Web Creation<br>3. Video Editing<br>4. Motion Graphics<br>5. Brand Strategy & Identity<br>6. Printing & Merchandising<br><br>Say "show portfolio" to see examples.`;
- if(/logo|flyer|graphic/.test(t))return `🎨 Graphics: logos, flyers, social kits. From ₦15,000 for flyer, ₦50,000 for logo. Tap <b>Calculator</b> for exact estimate.`;
- if(/web|website|ecommerce|app/.test(t))return `💻 Websites from ₦180,000, e-commerce from ₦350,000. 7-14 days delivery. Tap <b>Calculator</b> or <b>Order Now</b>.`;
- if(/video|reel|motion|animation/.test(t))return `🎬 Video editing from ₦30,000, motion graphics from ₦60,000. Reels, ads, explainers & logo reveals.`;
- if(/brand|identity/.test(t))return `💎 Full branding from ₦150,000 — logo, colors, fonts, guidelines & positioning.`;
- if(/print|shirt|merch|packaging/.test(t))return `👕 Printing & merch with nationwide delivery. Price depends on quantity — tap <b>Calculator</b>.`;
- if(/contact|phone|email|call|location|where/.test(t)){
-   if(isOffline()){flow='lead';step=1;data={};return `📞 <b>beluxecreatives@gmail.com</b><br>+234 704 918 6330<br>+234 808 931 6506<br>📍 Amuwo Odofin, Lagos<br><br>🌙 Team is offline now — want a morning callback? What's your <b>full name</b>?`;}
-   return `📞 <b>beluxecreatives@gmail.com</b><br>📱 +234 704 918 6330<br>📱 +234 808 931 6506<br>📍 Amuwo Odofin, Lagos, Nigeria`;}
- if(/hello|hi|hey|good/.test(t))return `Hello! 👋 Welcome to <b>Beluxe Creatives</b>. Tap a button below — pricing, calculator, order, or book a free consultation.`;
- if(/thank/.test(t))return `You're welcome! 🧡 Anything else?`;
- return `I can help with that 🧡 Try tapping <b>Calculator</b> for price, <b>Show Portfolio</b> for examples, <b>Book Consultation</b> to talk to the team, or <b>Order Now</b> to start.`;
+ if(/how long|turnaround|delivery time/.test(t))return `⏱️ Graphics: 2-5 days<br>💻 Website: 7-14 days<br>🎬 Video/Motion: 3-7 days<br>💎 Branding: 7-10 days<br><br>Rush delivery available.`;
+ if(/revision/.test(t))return `✏️ Starter: 2 revisions. Growth/Pro & Enterprise: generous revisions until you're happy.`;
+ if(/pay|payment|deposit/.test(t))return `💳 Bank transfer (NGN) & USD. <b>50-70% deposit</b> to start, balance on delivery.`;
+ if(/deliver|outside lagos|abroad|nationwide/.test(t))return `🚚 Printing delivered nationwide. Digital work delivered worldwide 🌍`;
+ if(/faq/.test(t))return `❓ Ask: "How long?", "How do I pay?", "Revisions?", "How much?" — or tap Calculator.`;
+ if(/price|cost|how much|pricing|package/.test(t))return `💰 Starter: ₦75,000 / $50<br>🟠 Growth/Pro: ₦250,000 / $165 ⭐<br>🟠 Enterprise: ₦750,000 / $500<br><br>Tap <b>🧮 Price Calculator</b> for your exact estimate.`;
+ if(/service|what.*do|offer/.test(t))return `🎨 1. Graphics<br>2. Web Creation<br>3. Video Editing<br>4. Motion Graphics<br>5. Branding<br>6. Printing & Merch`;
+ if(/logo|flyer|graphic/.test(t))return `🎨 Graphics from ₦15,000 flyer / ₦50,000 logo. Tap Calculator for exact price.`;
+ if(/web|website|ecommerce/.test(t))return `💻 Websites from ₦180,000, e-commerce from ₦350,000.`;
+ if(/video|reel|motion/.test(t))return `🎬 Video from ₦30,000, motion from ₦60,000.`;
+ if(/brand/.test(t))return `💎 Full branding from ₦150,000.`;
+ if(/print|shirt|merch/.test(t))return `👕 Printing & merch, nationwide delivery. Tap Calculator.`;
+ if(/contact|phone|email|location|where/.test(t))return `📧 beluxecreatives@gmail.com<br>📱 +234 704 918 6330<br>📱 +234 808 931 6506<br>📍 Amuwo Odofin, Lagos<br><br>${repOnline()?'🟢 Representative is online now — tap Talk to Representative!':'Team offline — I can collect your number for callback.'}`;
+ if(/hello|hi|hey/.test(t))return `Hello! 👋 ${repOnline()?'🟢 A representative is online if you want to talk live.':'I\'m Lexi, I can help you right now.'} Tap a button below.`;
+ if(/thank/.test(t))return `You're welcome! 🧡`;
+ return `I can help 🧡 Tap <b>👤 Talk to Representative</b> ${repOnline()?'(🟢 online now)':''}, <b>Calculator</b> for price, <b>Portfolio</b> for examples, or <b>Order Now</b> to start.`;
 }
 async function handleOrder(text){
  if(step===1){data.name=text;step=2;return `Nice to meet you <b>${text}</b>! <b>Step 2 of 4:</b> Phone + Email?`;}
- if(step===2){data.contact=text;step=3;showQuick(["1. Graphics","2. Web","3. Video","4. Motion","5. Branding","6. Printing"]);return `<b>Step 3 of 4:</b> Which service? Reply 1-6<br>1 Graphics 2 Web 3 Video 4 Motion 5 Branding 6 Printing`;}
+ if(step===2){data.contact=text;step=3;showQuick(["1. Graphics","2. Web","3. Video","4. Motion","5. Branding","6. Printing"]);return `<b>Step 3 of 4:</b> Which service? Reply 1-6`;}
  if(step===3){const m={'1':'Graphics Design','2':'Web Creation','3':'Video Editing','4':'Motion Graphics','5':'Brand Strategy & Identity','6':'Printing & Merchandising'};data.service=m[text.trim()[0]]||text;step=4;return `<b>Step 4 of 4:</b> Describe your project + budget.`;}
  if(step===4){data.brief=text;flow=null;const id='BLX-2026-'+Math.floor(1000+Math.random()*9000);
   sendEmail(`New Order ${id} - ${data.service}`,`ORDER ID: ${id}\nName: ${data.name}\nContact: ${data.contact}\nService: ${data.service}\nBrief: ${data.brief}`).catch(()=>{});
-  return `<div class="bg-black border border-[#FF5E00] rounded-2xl p-4"><p class="text-[#FF5E00] font-black text-xs tracking-widest">🧾 BELUXE ORDER RECEIPT</p><p class="mt-3"><b>Order ID:</b> ${id}</p><p><b>Name:</b> ${data.name}</p><p><b>Contact:</b> ${data.contact}</p><p><b>Service:</b> ${data.service}</p><p><b>Brief:</b> ${data.brief}</p><p class="text-green-400 font-bold mt-3">✅ Sent to beluxecreatives@gmail.com</p></div><br>Thank you <b>${data.name}</b>! We reply within 24 hours 🧡`;}
+  return `<div class="bg-black border border-[#FF5E00] rounded-2xl p-4"><p class="text-[#FF5E00] font-black text-xs">🧾 BELUXE ORDER RECEIPT</p><p class="mt-3"><b>Order ID:</b> ${id}</p><p><b>Name:</b> ${data.name}</p><p><b>Service:</b> ${data.service}</p><p class="text-green-400 font-bold mt-3">✅ Sent to beluxecreatives@gmail.com</p></div><br>Thank you <b>${data.name}</b>! We reply within 24 hours 🧡`;}
 }
 async function handleCalc(text){
- const prices={'1':['Graphics Design',15000,'Flyer ₦15k / Logo ₦50k / Social Kit ₦75k'],'2':['Web Creation',180000,'Landing ₦180k / Business ₦250k / E-commerce ₦350k+'],'3':['Video Editing',30000,'Reel ₦30k / Commercial ₦80k+'],'4':['Motion Graphics',60000,'Logo Reveal ₦60k / Explainer ₦120k+'],'5':['Branding',150000,'Logo+Identity ₦150k / Full Brand ₦250k+'],'6':['Printing',25000,'Depends on quantity, from ₦25k']};
- if(step===1){const p=prices[text.trim()[0]];if(!p)return `Please reply with a number 1-6.`;data.service=p[0];data.base=p[1];data.detail=p[2];step=2;showQuick(["Basic","Standard","Premium"]);return `<b>${p[0]}</b><br>${p[2]}<br><br>What level do you want?<br>• <b>Basic</b> (simple)<br>• <b>Standard</b> (most popular)<br>• <b>Premium</b> (luxury/full)`;}
- if(step===2){let mult=/premium/i.test(text)?2.2:/standard/i.test(text)?1.5:1;data.level=text;data.estimate=Math.round(data.base*mult/1000)*1000;step=3;showQuick(["Yes, Order Now","Book Consultation","No thanks"]);return `🧮 <b>Your Estimate:</b><br><br><div class="bg-black border border-[#FF5E00] rounded-2xl p-4"><p>${data.service} • ${data.level}</p><p class="text-2xl font-black text-[#FF5E00] mt-2">₦${data.estimate.toLocaleString()} <span class="text-sm text-gray-400">/ ~$${Math.round(data.estimate/1500)}</span></p><p class="text-xs text-gray-400 mt-2">Estimate only. Final quote after brief.</p></div><br>Want to lock this in? Tap <b>Yes, Order Now</b>`;}
- if(step===3){flow=null;if(/yes|order/i.test(text)){flow='order';step=1;data={};return `Perfect! 🧡 <b>Step 1 of 4:</b> What's your full name?`;}return `No problem! I'm here anytime you need pricing, portfolio or to order 🧡`;}
+ const prices={'1':['Graphics Design',15000,'Flyer ₦15k / Logo ₦50k'],'2':['Web Creation',180000,'Landing ₦180k / E-commerce ₦350k+'],'3':['Video Editing',30000,'Reel ₦30k / Commercial ₦80k+'],'4':['Motion Graphics',60000,'Logo Reveal ₦60k / Explainer ₦120k+'],'5':['Branding',150000,'Full Brand ₦150k+'],'6':['Printing',25000,'From ₦25k, depends on quantity']};
+ if(step===1){const p=prices[text.trim()[0]];if(!p)return `Reply 1-6 please.`;data.service=p[0];data.base=p[1];step=2;showQuick(["Basic","Standard","Premium"]);return `<b>${p[0]}</b><br>${p[2]}<br><br>Basic, Standard, or Premium?`;}
+ if(step===2){let mult=/premium/i.test(text)?2.2:/standard/i.test(text)?1.5:1;data.estimate=Math.round(data.base*mult/1000)*1000;step=3;showQuick(["Yes, Order Now","Talk to Representative","No thanks"]);return `🧮 <b>Estimate: ₦${data.estimate.toLocaleString()} / ~$${Math.round(data.estimate/1500)}</b><br><br>Want to order or talk to a representative?`;}
+ if(step===3){flow=null;if(/representative/i.test(text))return connectToRep();if(/yes|order/i.test(text)){flow='order';step=1;data={};return `Perfect! What's your full name?`;}return `No problem 🧡 I'm here anytime.`;}
 }
 async function handleBook(text){
- if(step===1){data.name=text;step=2;return `Thanks <b>${text}</b>! What's your <b>phone number</b> (WhatsApp)?`;}
- if(step===2){data.phone=text;step=3;return `What <b>date & time</b> works for you? e.g. Tomorrow 2pm`;}
- if(step===3){data.when=text;step=4;return `Last one — what do you want to discuss? (e.g. website for my boutique)`;}
+ if(step===1){data.name=text;step=2;return `Thanks <b>${text}</b>! Phone number (WhatsApp)?`;}
+ if(step===2){data.phone=text;step=3;return `What date & time? e.g. Tomorrow 2pm`;}
+ if(step===3){data.when=text;step=4;return `What do you want to discuss?`;}
  if(step===4){data.topic=text;flow=null;const id='BLX-CALL-'+Math.floor(1000+Math.random()*9000);
-  sendEmail(`Consultation Booking ${id} - ${data.name}`,`BOOKING ID: ${id}\nName: ${data.name}\nPhone: ${data.phone}\nWhen: ${data.when}\nTopic: ${data.topic}`).catch(()=>{});
-  return `<div class="bg-black border border-[#FF5E00] rounded-2xl p-4"><p class="text-[#FF5E00] font-black text-xs">📅 CONSULTATION BOOKED</p><p class="mt-3"><b>ID:</b> ${id}</p><p><b>Name:</b> ${data.name}</p><p><b>Phone:</b> ${data.phone}</p><p><b>When:</b> ${data.when}</p><p><b>Topic:</b> ${data.topic}</p><p class="text-green-400 font-bold mt-3">✅ Sent to beluxecreatives@gmail.com</p></div><br>We'll call you then, <b>${data.name}</b> 🧡`;}
+  sendEmail(`Consultation Booking ${id}`,`ID: ${id}\nName: ${data.name}\nPhone: ${data.phone}\nWhen: ${data.when}\nTopic: ${data.topic}`).catch(()=>{});
+  return `📅 <b>Booked!</b> ID: ${id}<br>We'll call ${data.phone} at ${data.when} 🧡`;}
 }
 async function handleLead(text){
- if(step===1){data.name=text;step=2;return `Thanks <b>${text}</b>! What's your <b>phone number</b> for the morning callback?`;}
- if(step===2){data.phone=text;step=3;return `What do you need help with? (briefly)`;}
+ if(step===1){data.name=text;step=2;return `Thanks <b>${text}</b>! What's your phone number?`;}
+ if(step===2){data.phone=text;step=3;return `What do you need help with?`;}
  if(step===3){data.need=text;flow=null;
-  sendEmail(`[OFFLINE LEAD] Callback Request - ${data.name}`,`Name: ${data.name}\nPhone: ${data.phone}\nNeed: ${data.need}\nTime: ${new Date().toLocaleString('en-NG',{timeZone:'Africa/Lagos'})} Lagos`).catch(()=>{});
-  return `✅ <b>Saved!</b> Thanks ${data.name}, our team will call <b>${data.phone}</b> in the morning about: ${data.need}<br><br>Your lead was emailed to beluxecreatives@gmail.com 🌙🧡`;}
+  sendEmail(`[OFFLINE LEAD] Callback - ${data.name}`,`Name: ${data.name}\nPhone: ${data.phone}\nNeed: ${data.need}`).catch(()=>{});
+  return `✅ <b>Saved!</b> We'll call <b>${data.phone}</b> when we're back online about: ${data.need} 🧡<br><br>If it becomes critical, type <b>urgent</b>.`;}
 }
 </script>
 </body>
