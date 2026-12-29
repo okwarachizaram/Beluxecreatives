@@ -19,7 +19,7 @@ html{scroll-behavior:smooth}body{background:#0A0A0A;color:#fff;font-family:Inter
 .filter-btn.active{background:#FF5E00;color:#fff;border-color:#FF5E00}
 .faq-content{max-height:0;overflow:hidden;transition:max-height .4s ease}.faq-item.open .faq-content{max-height:300px}.faq-item.open .faq-icon{transform:rotate(45deg)}
 @keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.【entity-whatsapp¦canonical_name=WhatsApp】-pulse{animation:pulseGreen 2s infinite}
+. 【entity-whatsapp¦canonical_name=WhatsApp】-pulse{animation:pulseGreen 2s infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.floaty{animation:floaty 3s ease-in-out infinite}
 .chat-scroll::-webkit-scrollbar{width:5px}.chat-scroll::-webkit-scrollbar-thumb{background:#FF5E00;border-radius:10px}
 input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{border-color:#FF5E00!important;box-shadow:0 0 0 3px rgba(255,94,0,.2)}
@@ -215,7 +215,7 @@ s0.parentNode.insertBefore(s1,s0);
 <h3 class="font-black text-xl mt-5">Bank Transfer</h3>
 <p class="text-[#FF5E00] font-bold text-sm mt-1">Nigeria • NGN ₦ • Choose Any</p>
 <div class="bank-box mt-4 text-sm">
-<p class="font-black">【entity-OPay¦canonical_name=OPay】</p>
+<p class="font-black"> 【entity-OPay¦canonical_name=OPay】</p>
 <p class="text-gray-400">David Bamidele</p>
 <div class="flex justify-between items-center mt-2"><b class="tracking-wider">9132142781</b><button class="copy-btn" onclick="copyAccount('9132142781',this)">COPY</button></div>
 </div>
@@ -250,7 +250,7 @@ s0.parentNode.insertBefore(s1,s0);
 <h3 class="font-black text-2xl text-center">How Payment Works</h3>
 <div class="grid md:grid-cols-4 gap-6 mt-8 text-center text-sm">
 <div><div class="w-12 h-12 mx-auto bg-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">1</div><p class="font-bold mt-3">Order with Lexi</p><p class="text-gray-400 mt-1">Get Order ID + official invoice in chat and by email</p></div>
-<div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">2</div><p class="font-bold mt-3">Pay 70% Deposit</p><p class="text-gray-400 mt-1">Transfer to OPay or First Bank, narration = Order ID</p></div>
+<div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">2</div><p class="font-bold mt-3">Pay 70% Deposit</p><p class="text-gray-400 mt-1">Transfer to 【entity-OPay¦canonical_name=OPay】 or First Bank, narration = Order ID</p></div>
 <div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">3</div><p class="font-bold mt-3">Send Screenshot</p><p class="text-gray-400 mt-1">WhatsApp proof, we confirm + receipt + start designing</p></div>
 <div><div class="w-12 h-12 mx-auto bg-[#25D366] rounded-full flex items-center justify-center font-black text-lg">4</div><p class="font-bold mt-3">30% + Delivery</p><p class="text-gray-400 mt-1">Approve preview, pay balance, get final files</p></div>
 </div>
@@ -361,49 +361,11 @@ function bankInvoiceHTML(id){
   <p class="text-xs text-gray-400 mt-3">Narration: <b class="text-white">${id}</b><br>🌍 USD? Contact WhatsApp for USD details.</p>
  </div>`;
 }
-function postToFormSubmit(payload){
- return new Promise((resolve,reject)=>{
-  try{
-   const iframe=document.createElement('iframe');
-   iframe.name='beluxeMailFrame'+Date.now();
-   iframe.style.display='none';
-   document.body.appendChild(iframe);
-
-   const form=document.createElement('form');
-   form.method='POST';
-   form.action='https://formsubmit.co/beluxecreatives@gmail.com';
-   form.target=iframe.name;
-   form.style.display='none';
-
-   const fields={...payload,_captcha:'false'};
-   Object.keys(fields).forEach(key=>{
-     const input=document.createElement('input');
-     input.type='hidden';
-     input.name=key;
-     input.value=fields[key];
-     form.appendChild(input);
-   });
-
-   document.body.appendChild(form);
-
-   let done=false;
-   const finish=()=>{
-     if(done)return;
-     done=true;
-     setTimeout(()=>{form.remove();iframe.remove();},500);
-     resolve({success:true});
-   };
-
-   iframe.onload=()=>setTimeout(finish,800);
-   form.submit();
-   setTimeout(finish,4000);
-  }catch(e){
-   reject(e);
-  }
- });
-}
-async function sendEmail(subject,message,customerName,customerEmail){
- return postToFormSubmit({_subject:subject,_template:"table",_captcha:"false",_cc:customerEmail,name:customerName,email:customerEmail,message:message});
+async function postToFormSubmit(payload){
+ const res=await fetch("https://formsubmit.co/ajax/beluxecreatives@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+ const result=await res.json().catch(()=>({}));
+ if(!res.ok||result.success===false||result.success==="false")throw new Error(result.message||("HTTP "+res.status));
+ return result;
 }
 const SERVICES=[
 ["fa-pen-nib","Graphics Design","Logos, flyers, social media kits & marketing collateral that stop the scroll.","Logo • Flyers • Social Kits"],
@@ -455,7 +417,7 @@ function closeVideo(){document.getElementById('videoFrame').src='';const m=docum
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');e.target.querySelectorAll('[data-count]').forEach(el=>{let t=+el.dataset.count,c=0;let i=setInterval(()=>{c+=Math.ceil(t/40);if(c>=t){c=t;clearInterval(i);}el.textContent=c+'+';},30);});}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.getElementById('quoteForm').onsubmit=async e=>{e.preventDefault();const msg=document.getElementById('formMsg');msg.textContent='Sending...';msg.className='text-sm mt-4 text-center text-gray-300';
-try{await postToFormSubmit({_subject:'New Quote Request - Beluxe Creatives',_template:'table',_captcha:'false',_cc:qEmail.value,_autoresponse:`Thank you ${qName.value}, Beluxe Creatives received your quote request for ${qService.value}. We reply within 24 hours. WhatsApp +2347049186330`,name:qName.value,email:qEmail.value,phone:qPhone.value,service:qService.value,budget:qBudget.value,message:qDetails.value});
+try{await postToFormSubmit({_subject:'New Quote Request - Beluxe Creatives',_template:'table',_captcha:'false',_cc:qEmail.value,name:qName.value,email:qEmail.value,phone:qPhone.value,service:qService.value,budget:qBudget.value,message:qDetails.value});
 msg.innerHTML='✅ <b>Success!</b> Sent to Beluxe, copy emailed to you too.';msg.className='text-sm mt-4 text-center text-green-400';e.target.reset();}
 catch(err){msg.textContent='Error: '+err.message+'. Email beluxecreatives@gmail.com or call +234 704 918 6330.';msg.className='text-sm mt-4 text-center text-red-400';}};
 
@@ -561,7 +523,7 @@ async function lexiReply(text){
  if(/track/.test(t)){toggleLexi(true);setTimeout(()=>document.getElementById('track').scrollIntoView({behavior:'smooth'}),300);return null;}
  if(/complaint|urgent|critical|refund|payment.*(fail|problem)|angry|scam|not happy/.test(t)){
   flow=null;
-  return `I'm so sorry 🙏 Please tap 【entity-WhatsApp¦canonical_name=WhatsApp】 for urgent help so the owner sees it immediately.<br><br><a href="https://wa.me/2347049186330?text=URGENT:%20Hi%20Beluxe,%20I%20need%20urgent%20help" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">💬 WhatsApp Urgent Support →</a>`;}
+  return `I'm so sorry 🙏 Please tap WhatsApp for urgent help so the owner sees it immediately.<br><br><a href="https://wa.me/2347049186330?text=URGENT:%20Hi%20Beluxe,%20I%20need%20urgent%20help" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">💬 WhatsApp Urgent Support →</a>`;}
  if(/representative|talk to.*(human|person|rep|agent|someone|owner|manager)|live chat|real person/.test(t))return connectToRep();
  if(/whatsapp/.test(t))return `Sure! 💬<br><br><a href="https://wa.me/2347049186330?text=Hi%20Beluxe%20Creatives,%20I%20came%20from%20your%20website" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">Open WhatsApp →</a>`;
  if(/portfolio|show.*(work|example)|samples/.test(t)){
@@ -626,11 +588,9 @@ Add this order to Beluxe Orders Google Sheet with Order ID ${id}, customer name,
   try{
     await postToFormSubmit({
       _subject:`Beluxe Invoice ${id} - ${data.service}`,
-      _template:'table',_captcha:'false',
-      _cc:data.email,
-      _autoresponse:`Thank you ${data.name}! Your Beluxe Creatives order ${id} was received. Service: ${data.service}. Project: ${data.brief}. Pay 70 percent deposit to OPay or First Bank shown in Lexi chat, narration ${id}, then WhatsApp payment screenshot to +2347049186330 for receipt. Track your order on our website with Order ID ${id}.`,
+      _template:'table',_captcha:'false',_cc:data.email,
       name:data.name,email:data.email,phone:data.phone,
-      order_id:id,service:data.service,
+      service:data.service,budget:data.brief,
       message:invoiceText
     });
     emailSent=true;
@@ -647,7 +607,7 @@ Add this order to Beluxe Orders Google Sheet with Order ID ${id}, customer name,
    <p class="mt-3 bg-orange-500/10 border border-orange-500/30 rounded-xl p-3"><b>Deposit Due:</b> 70% of agreed total<br><b>Balance:</b> 30% after approval, before delivery</p>
    ${bankInvoiceHTML(id)}
    <p class="text-green-400 font-bold mt-3">✅ Status: Received</p>
-   <p class="text-xs mt-2 ${emailSent?'text-green-400':'text-red-400'}">${emailSent?`📧 Invoice emailed to <b>${data.email}</b> and Beluxe company email ✓<br>Check inbox, spam and promotions.`:`⚠️ Email failed: ${emailError}<br>Please tap WhatsApp below so we receive your order.`}</p>
+   <p class="text-xs mt-2 ${emailSent?'text-green-400':'text-red-400'}">${emailSent?`📧 Invoice emailed to <b>${data.email}</b> and Beluxe company email ✓<br>Check inbox, spam and promotions.`:`⚠️ Email failed: ${emailError}<br>Please tap 【entity-WhatsApp¦canonical_name=WhatsApp】 below so we receive your order.`}</p>
   </div>
   <br>📸 Screenshot this invoice for your records.<br><br>
   <a href="https://wa.me/2347049186330?text=${waText}" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">💬 Send Payment Screenshot →</a>
@@ -669,7 +629,7 @@ async function handleBook(text){
  if(step===4){data.when=text;step=5;return `What do you want to discuss?`;}
  if(step===5){data.topic=text;flow=null;const id='BLX-CALL-'+Math.floor(1000+Math.random()*9000);
   let sent=false,sentError='';
-  try{await postToFormSubmit({_subject:`Beluxe Consultation ${id}`,_template:'table',_captcha:'false',_cc:data.email,_autoresponse:`Thank you ${data.name}, your Beluxe consultation ${id} is booked for ${data.when}. Topic: ${data.topic}.`,name:data.name,email:data.email,phone:data.phone,message:`Booking ID: ${id}\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nWhen: ${data.when}\nTopic: ${data.topic}`});sent=true;}catch(e){sentError=e.message;}
+  try{await postToFormSubmit({_subject:`Beluxe Consultation ${id}`,_template:'table',_captcha:'false',_cc:data.email,name:data.name,email:data.email,phone:data.phone,service:'Consultation',budget:data.when,message:`Booking ID: ${id}\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nWhen: ${data.when}\nTopic: ${data.topic}`});sent=true;}catch(e){sentError=e.message;}
   return `📅 <b>Booked!</b> ID: ${id}<br>We'll call ${data.phone} at ${data.when} 🧡${sent?`<br><span class="text-green-400 text-xs">📧 Copy emailed to ${data.email} and Beluxe ✓</span>`:`<br><span class="text-red-400 text-xs">⚠️ Email failed: ${sentError}. Please WhatsApp us.</span>`}`;}
 }
 async function handleLead(text){
@@ -680,7 +640,7 @@ async function handleLead(text){
    data.email=text.trim();step=4;return `What do you need help with?`;}
  if(step===4){data.need=text;flow=null;
   let sent=false;
-  try{await postToFormSubmit({_subject:`Beluxe Callback Request - ${data.name}`,_template:'table',_captcha:'false',_cc:data.email,name:data.name,email:data.email,phone:data.phone,message:`Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nNeed: ${data.need}`});sent=true;}catch(e){}
+  try{await postToFormSubmit({_subject:`Beluxe Callback Request - ${data.name}`,_template:'table',_captcha:'false',_cc:data.email,name:data.name,email:data.email,phone:data.phone,service:'Callback',budget:'',message:`Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nNeed: ${data.need}`});sent=true;}catch(e){}
   return `✅ <b>Saved!</b> We'll call <b>${data.phone}</b> when we're back 🧡${sent?`<br><span class="text-green-400 text-xs">📧 Copy emailed to ${data.email} and Beluxe ✓</span>`:''}`;}
 }
 
