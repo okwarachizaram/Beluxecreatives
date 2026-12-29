@@ -19,7 +19,7 @@ html{scroll-behavior:smooth}body{background:#0A0A0A;color:#fff;font-family:Inter
 .filter-btn.active{background:#FF5E00;color:#fff;border-color:#FF5E00}
 .faq-content{max-height:0;overflow:hidden;transition:max-height .4s ease}.faq-item.open .faq-content{max-height:300px}.faq-item.open .faq-icon{transform:rotate(45deg)}
 @keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-. 【entity-whatsapp¦canonical_name=WhatsApp】-pulse{animation:pulseGreen 2s infinite}
+.【entity-whatsapp¦canonical_name=WhatsApp】-pulse{animation:pulseGreen 2s infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.floaty{animation:floaty 3s ease-in-out infinite}
 .chat-scroll::-webkit-scrollbar{width:5px}.chat-scroll::-webkit-scrollbar-thumb{background:#FF5E00;border-radius:10px}
 input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{border-color:#FF5E00!important;box-shadow:0 0 0 3px rgba(255,94,0,.2)}
@@ -250,7 +250,7 @@ s0.parentNode.insertBefore(s1,s0);
 <h3 class="font-black text-2xl text-center">How Payment Works</h3>
 <div class="grid md:grid-cols-4 gap-6 mt-8 text-center text-sm">
 <div><div class="w-12 h-12 mx-auto bg-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">1</div><p class="font-bold mt-3">Order with Lexi</p><p class="text-gray-400 mt-1">Get Order ID + official invoice in chat and by email</p></div>
-<div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">2</div><p class="font-bold mt-3">Pay 70% Deposit</p><p class="text-gray-400 mt-1">Transfer to 【entity-OPay¦canonical_name=OPay】 or First Bank, narration = Order ID</p></div>
+<div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">2</div><p class="font-bold mt-3">Pay 70% Deposit</p><p class="text-gray-400 mt-1">Transfer to OPay or First Bank, narration = Order ID</p></div>
 <div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">3</div><p class="font-bold mt-3">Send Screenshot</p><p class="text-gray-400 mt-1">WhatsApp proof, we confirm + receipt + start designing</p></div>
 <div><div class="w-12 h-12 mx-auto bg-[#25D366] rounded-full flex items-center justify-center font-black text-lg">4</div><p class="font-bold mt-3">30% + Delivery</p><p class="text-gray-400 mt-1">Approve preview, pay balance, get final files</p></div>
 </div>
@@ -350,21 +350,22 @@ s0.parentNode.insertBefore(s1,s0);
 
 <script>
 const SHEET_ID="1oxTEyslp3rQhLDV-bBzZ_3u-eVx9jDWVKuJ-fmO9YQo";
+const MAIL_URL="https://script.google.com/macros/s/AKfycbyZoKU9X-BcrNbVRf5uCCwg2LP85tjq4ktov_-ojyqWqdQh_6wxZY8mlnwH9wR80Wfn/exec";
 function copyAccount(num,btn){
   navigator.clipboard.writeText(num).then(()=>{const old=btn.innerText;btn.innerText='COPIED ✓';setTimeout(()=>btn.innerText=old,1500);}).catch(()=>{prompt('Copy account number:',num);});
 }
 function bankInvoiceHTML(id){
  return `<div class="bank-box mt-3">
   <p class="font-black text-[#FF5E00] text-xs tracking-widest">🏦 PAY 70% DEPOSIT TO ANY:</p>
-  <p class="mt-3"><b>1. 【entity-OPay¦canonical_name=OPay】</b><br>David Bamidele<br><b class="tracking-wider">9132142781</b> <button class="copy-btn" onclick="copyAccount('9132142781',this)">COPY</button></p>
+  <p class="mt-3"><b>1. OPay</b><br>David Bamidele<br><b class="tracking-wider">9132142781</b> <button class="copy-btn" onclick="copyAccount('9132142781',this)">COPY</button></p>
   <p class="mt-3"><b>2. First Bank of Nigeria</b><br>Jeffrey Okwara<br><b class="tracking-wider">3055733509</b> <button class="copy-btn" onclick="copyAccount('3055733509',this)">COPY</button></p>
   <p class="text-xs text-gray-400 mt-3">Narration: <b class="text-white">${id}</b><br>🌍 USD? Contact WhatsApp for USD details.</p>
  </div>`;
 }
-async function postToFormSubmit(payload){
- const res=await fetch("https://formsubmit.co/ajax/beluxecreatives@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+async function sendBeluxeMail(payload){
+ const res=await fetch(MAIL_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
  const result=await res.json().catch(()=>({}));
- if(!res.ok||result.success===false||result.success==="false")throw new Error(result.message||("HTTP "+res.status));
+ if(!res.ok||result.success===false)throw new Error(result.error||("HTTP "+res.status));
  return result;
 }
 const SERVICES=[
@@ -417,7 +418,7 @@ function closeVideo(){document.getElementById('videoFrame').src='';const m=docum
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');e.target.querySelectorAll('[data-count]').forEach(el=>{let t=+el.dataset.count,c=0;let i=setInterval(()=>{c+=Math.ceil(t/40);if(c>=t){c=t;clearInterval(i);}el.textContent=c+'+';},30);});}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.getElementById('quoteForm').onsubmit=async e=>{e.preventDefault();const msg=document.getElementById('formMsg');msg.textContent='Sending...';msg.className='text-sm mt-4 text-center text-gray-300';
-try{await postToFormSubmit({_subject:'New Quote Request - Beluxe Creatives',_template:'table',_captcha:'false',_cc:qEmail.value,name:qName.value,email:qEmail.value,phone:qPhone.value,service:qService.value,budget:qBudget.value,message:qDetails.value});
+try{await sendBeluxeMail({subject:'New Quote Request - Beluxe Creatives',email:qEmail.value,name:qName.value,service:qService.value,message:`BELUXE CREATIVES QUOTE REQUEST\n\nName: ${qName.value}\nEmail: ${qEmail.value}\nPhone: ${qPhone.value}\nService: ${qService.value}\nBudget: ${qBudget.value}\n\nProject Details:\n${qDetails.value}\n\nWe reply within 24 hours. Thank you for choosing Beluxe Creatives.`});
 msg.innerHTML='✅ <b>Success!</b> Sent to Beluxe, copy emailed to you too.';msg.className='text-sm mt-4 text-center text-green-400';e.target.reset();}
 catch(err){msg.textContent='Error: '+err.message+'. Email beluxecreatives@gmail.com or call +234 704 918 6330.';msg.className='text-sm mt-4 text-center text-red-400';}};
 
@@ -523,7 +524,7 @@ async function lexiReply(text){
  if(/track/.test(t)){toggleLexi(true);setTimeout(()=>document.getElementById('track').scrollIntoView({behavior:'smooth'}),300);return null;}
  if(/complaint|urgent|critical|refund|payment.*(fail|problem)|angry|scam|not happy/.test(t)){
   flow=null;
-  return `I'm so sorry 🙏 Please tap WhatsApp for urgent help so the owner sees it immediately.<br><br><a href="https://wa.me/2347049186330?text=URGENT:%20Hi%20Beluxe,%20I%20need%20urgent%20help" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">💬 WhatsApp Urgent Support →</a>`;}
+  return `I'm so sorry 🙏 Please tap 【entity-WhatsApp¦canonical_name=WhatsApp】 for urgent help so the owner sees it immediately.<br><br><a href="https://wa.me/2347049186330?text=URGENT:%20Hi%20Beluxe,%20I%20need%20urgent%20help" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">💬 WhatsApp Urgent Support →</a>`;}
  if(/representative|talk to.*(human|person|rep|agent|someone|owner|manager)|live chat|real person/.test(t))return connectToRep();
  if(/whatsapp/.test(t))return `Sure! 💬<br><br><a href="https://wa.me/2347049186330?text=Hi%20Beluxe%20Creatives,%20I%20came%20from%20your%20website" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">Open WhatsApp →</a>`;
  if(/portfolio|show.*(work|example)|samples/.test(t)){
@@ -569,28 +570,36 @@ async function handleOrder(text){
   data.brief=text;flow=null;
   const id='BLX-2026-'+Math.floor(1000+Math.random()*9000);
   const invoiceText=
-`BELUXE CREATIVES OFFICIAL INVOICE / ORDER COPY
+`BELUXE CREATIVES OFFICIAL INVOICE
+Beluxe Creatives, Amuwo Odofin, Lagos
+beluxecreatives@gmail.com | +234 704 918 6330
+
 Order ID: ${id}
 Customer Name: ${data.name}
 Customer Phone: ${data.phone}
 Customer Email: ${data.email}
 Service: ${data.service}
 Project and Budget: ${data.brief}
-Deposit Policy: 70 percent deposit to start, 30 percent balance after approval before delivery
 Status: Received
 
-Pay 70 percent deposit to any bank account shown in Lexi chat on the website, use Order ID ${id} as narration, then send payment screenshot on WhatsApp +2347049186330 for receipt.
-USD clients: contact WhatsApp for USD details.
+PAYMENT POLICY:
+70 percent deposit to start, 30 percent balance after approval before delivery.
 
-ACTION FOR BELUXE TEAM:
-Add this order to Beluxe Orders Google Sheet with Order ID ${id}, customer name, service, status Received. Update status as work progresses.`;
+PAY 70 PERCENT DEPOSIT TO ANY:
+1. OPay - David Bamidele - 9132142781
+2. First Bank of Nigeria - Jeffrey Okwara - 3055733509
+Narration: ${id}
+USD clients: contact WhatsApp +2347049186330 for USD details.
+
+After paying, send payment screenshot on WhatsApp +2347049186330 for receipt.
+Track your order on our website with Order ID ${id}.
+
+Thank you for choosing Beluxe Creatives.`;
   let emailSent=false,emailError='';
   try{
-    await postToFormSubmit({
-      _subject:`Beluxe Invoice ${id} - ${data.service}`,
-      _template:'table',_captcha:'false',_cc:data.email,
-      name:data.name,email:data.email,phone:data.phone,
-      service:data.service,budget:data.brief,
+    await sendBeluxeMail({
+      subject:`Beluxe Invoice ${id} - ${data.service}`,
+      email:data.email,name:data.name,service:data.service,orderId:id,
       message:invoiceText
     });
     emailSent=true;
@@ -607,7 +616,7 @@ Add this order to Beluxe Orders Google Sheet with Order ID ${id}, customer name,
    <p class="mt-3 bg-orange-500/10 border border-orange-500/30 rounded-xl p-3"><b>Deposit Due:</b> 70% of agreed total<br><b>Balance:</b> 30% after approval, before delivery</p>
    ${bankInvoiceHTML(id)}
    <p class="text-green-400 font-bold mt-3">✅ Status: Received</p>
-   <p class="text-xs mt-2 ${emailSent?'text-green-400':'text-red-400'}">${emailSent?`📧 Invoice emailed to <b>${data.email}</b> and Beluxe company email ✓<br>Check inbox, spam and promotions.`:`⚠️ Email failed: ${emailError}<br>Please tap 【entity-WhatsApp¦canonical_name=WhatsApp】 below so we receive your order.`}</p>
+   <p class="text-xs mt-2 ${emailSent?'text-green-400':'text-red-400'}">${emailSent?`📧 Invoice emailed to <b>${data.email}</b> and Beluxe company email ✓<br>Check inbox, spam and promotions.`:`⚠️ Email failed: ${emailError}<br>Please tap WhatsApp below so we receive your order.`}</p>
   </div>
   <br>📸 Screenshot this invoice for your records.<br><br>
   <a href="https://wa.me/2347049186330?text=${waText}" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">💬 Send Payment Screenshot →</a>
@@ -629,7 +638,7 @@ async function handleBook(text){
  if(step===4){data.when=text;step=5;return `What do you want to discuss?`;}
  if(step===5){data.topic=text;flow=null;const id='BLX-CALL-'+Math.floor(1000+Math.random()*9000);
   let sent=false,sentError='';
-  try{await postToFormSubmit({_subject:`Beluxe Consultation ${id}`,_template:'table',_captcha:'false',_cc:data.email,name:data.name,email:data.email,phone:data.phone,service:'Consultation',budget:data.when,message:`Booking ID: ${id}\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nWhen: ${data.when}\nTopic: ${data.topic}`});sent=true;}catch(e){sentError=e.message;}
+  try{await sendBeluxeMail({subject:`Beluxe Consultation ${id}`,email:data.email,name:data.name,service:'Consultation',message:`BELUXE CONSULTATION BOOKING\n\nBooking ID: ${id}\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nWhen: ${data.when}\nTopic: ${data.topic}`});sent=true;}catch(e){sentError=e.message;}
   return `📅 <b>Booked!</b> ID: ${id}<br>We'll call ${data.phone} at ${data.when} 🧡${sent?`<br><span class="text-green-400 text-xs">📧 Copy emailed to ${data.email} and Beluxe ✓</span>`:`<br><span class="text-red-400 text-xs">⚠️ Email failed: ${sentError}. Please WhatsApp us.</span>`}`;}
 }
 async function handleLead(text){
@@ -640,7 +649,7 @@ async function handleLead(text){
    data.email=text.trim();step=4;return `What do you need help with?`;}
  if(step===4){data.need=text;flow=null;
   let sent=false;
-  try{await postToFormSubmit({_subject:`Beluxe Callback Request - ${data.name}`,_template:'table',_captcha:'false',_cc:data.email,name:data.name,email:data.email,phone:data.phone,service:'Callback',budget:'',message:`Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nNeed: ${data.need}`});sent=true;}catch(e){}
+  try{await sendBeluxeMail({subject:`Beluxe Callback Request - ${data.name}`,email:data.email,name:data.name,service:'Callback',message:`BELUXE CALLBACK REQUEST\n\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nNeed: ${data.need}`});sent=true;}catch(e){}
   return `✅ <b>Saved!</b> We'll call <b>${data.phone}</b> when we're back 🧡${sent?`<br><span class="text-green-400 text-xs">📧 Copy emailed to ${data.email} and Beluxe ✓</span>`:''}`;}
 }
 
