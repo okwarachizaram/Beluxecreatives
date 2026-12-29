@@ -48,6 +48,8 @@ body.light footer{color:#666}
 .track-step.current .track-dot{animation:logoPulse 1.4s infinite}
 .track-bar{height:6px;background:#262626;border-radius:99px;overflow:hidden}
 .track-bar span{display:block;height:100%;background:#FF5E00;border-radius:99px;transition:width 1s ease}
+.bank-box{background:rgba(255,94,0,.07);border:1px solid rgba(255,94,0,.35);border-radius:16px;padding:14px}
+.copy-btn{background:#FF5E00;color:#fff;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px}
 </style>
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -82,7 +84,7 @@ s0.parentNode.insertBefore(s1,s0);
   <span class="text-2xl font-black leading-none">BELUXE<span class="text-[#FF5E00]">.</span><span class="block text-[10px] tracking-[4px] text-gray-400 font-semibold mt-1">CREATIVES</span></span>
 </a>
 <div class="hidden lg:flex gap-7 font-medium text-sm">
-<a href="#home" class="hover:text-[#FF5E00]">Home</a><a href="#services" class="hover:text-[#FF5E00]">Services</a><a href="#process" class="hover:text-[#FF5E00]">Process</a><a href="#portfolio" class="hover:text-[#FF5E00]">Portfolio</a><a href="#pricing" class="hover:text-[#FF5E00]">Pricing</a><a href="#track" class="text-[#FF5E00] font-bold">Track Order</a><a href="#faq" class="hover:text-[#FF5E00]">FAQ</a>
+<a href="#home" class="hover:text-[#FF5E00]">Home</a><a href="#services" class="hover:text-[#FF5E00]">Services</a><a href="#process" class="hover:text-[#FF5E00]">Process</a><a href="#portfolio" class="hover:text-[#FF5E00]">Portfolio</a><a href="#pricing" class="hover:text-[#FF5E00]">Pricing</a><a href="#payment" class="hover:text-[#FF5E00]">Payment</a><a href="#track" class="text-[#FF5E00] font-bold">Track Order</a>
 </div>
 <div class="hidden lg:flex items-center gap-3">
   <button onclick="toggleTheme()" id="themeBtn" class="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-lg hover:border-[#FF5E00] transition">☀️</button>
@@ -94,7 +96,7 @@ s0.parentNode.insertBefore(s1,s0);
 </div>
 </div>
 <div id="mobileMenu" class="hidden lg:hidden px-6 pb-6 flex flex-col gap-4 font-semibold">
-<a href="#home">Home</a><a href="#services">Services</a><a href="#process">Process</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#track" class="text-[#FF5E00]">📦 Track Order</a><a href="#faq">FAQ</a><a href="#contact" class="text-[#FF5E00]">Start a Project →</a>
+<a href="#home">Home</a><a href="#services">Services</a><a href="#process">Process</a><a href="#portfolio">Portfolio</a><a href="#pricing">Pricing</a><a href="#payment">💳 Payment Policy</a><a href="#track" class="text-[#FF5E00]">📦 Track Order</a><a href="#faq">FAQ</a><a href="#contact" class="text-[#FF5E00]">Start a Project →</a>
 </div>
 </nav>
 
@@ -108,7 +110,8 @@ s0.parentNode.insertBefore(s1,s0);
 <a href="#contact" class="btn-orange px-8 py-4 rounded-full font-bold">Start a Project →</a>
 <a href="#track" class="border border-[#FF5E00] text-[#FF5E00] px-8 py-4 rounded-full font-bold hover:bg-[#FF5E00] hover:text-white transition">📦 Track My Order</a>
 </div>
-<div class="flex gap-8 mt-10 text-sm"><div><b class="text-2xl">250+</b><p class="text-gray-500">Projects Done</p></div><div><b class="text-2xl">180+</b><p class="text-gray-500">Happy Clients</p></div><div><b class="text-2xl text-[#FF5E00]">5.0 ★</b><p class="text-gray-500">Client Rating</p></div></div>
+<p class="text-sm text-gray-400 mt-5">🛡️ <b class="text-white">70% deposit to start</b> • Bank Transfer & USD accepted • Receipt + Order ID</p>
+<div class="flex gap-8 mt-8 text-sm"><div><b class="text-2xl">250+</b><p class="text-gray-500">Projects Done</p></div><div><b class="text-2xl">180+</b><p class="text-gray-500">Happy Clients</p></div><div><b class="text-2xl text-[#FF5E00]">5.0 ★</b><p class="text-gray-500">Client Rating</p></div></div>
 </div>
 <div class="reveal relative rounded-3xl overflow-hidden glow-card cursor-pointer" onclick="openVideo()">
 <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1200" class="w-full h-[420px] object-cover opacity-80">
@@ -138,13 +141,13 @@ s0.parentNode.insertBefore(s1,s0);
 <div class="w-[68px] h-[68px] mx-auto bg-[#FF5E00] rounded-full flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(255,94,0,.7)] relative z-10">📝</div>
 <p class="text-[#FF5E00] font-black text-xs tracking-[3px] mt-5">STEP 1</p>
 <h3 class="font-black text-xl mt-2">Book / Order</h3>
-<p class="text-gray-400 text-sm mt-3">Chat Lexi, fill the quote form, or WhatsApp us. You get an <b class="text-white">Order ID</b> like BLX-2026-4910 instantly.</p>
+<p class="text-gray-400 text-sm mt-3">Chat Lexi, fill the quote form, or WhatsApp us. You get an <b class="text-white">Order ID</b> and invoice instantly.</p>
 </div>
 <div class="glow-card rounded-3xl p-7 text-center reveal">
 <div class="w-[68px] h-[68px] mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center text-3xl relative z-10">🎨</div>
 <p class="text-[#FF5E00] font-black text-xs tracking-[3px] mt-5">STEP 2</p>
 <h3 class="font-black text-xl mt-2">We Design</h3>
-<p class="text-gray-400 text-sm mt-3">Our team creates your design, website or video. Track your status anytime with your Order ID.</p>
+<p class="text-gray-400 text-sm mt-3">Pay 70% deposit, our team creates your project. Track status anytime with your Order ID.</p>
 </div>
 <div class="glow-card rounded-3xl p-7 text-center reveal">
 <div class="w-[68px] h-[68px] mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center text-3xl relative z-10">👀</div>
@@ -156,7 +159,7 @@ s0.parentNode.insertBefore(s1,s0);
 <div class="w-[68px] h-[68px] mx-auto bg-[#25D366] rounded-full flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(37,211,102,.6)] relative z-10">🚀</div>
 <p class="text-[#FF5E00] font-black text-xs tracking-[3px] mt-5">STEP 4</p>
 <h3 class="font-black text-xl mt-2">Delivery</h3>
-<p class="text-gray-400 text-sm mt-3">Final files delivered in high quality. Printing delivered nationwide, digital work worldwide.</p>
+<p class="text-gray-400 text-sm mt-3">Pay 30% balance, final files delivered in high quality nationwide & worldwide.</p>
 </div>
 </div>
 </div>
@@ -200,6 +203,69 @@ s0.parentNode.insertBefore(s1,s0);
 <div class="grid md:grid-cols-3 gap-6 mt-12 text-left" id="pricingGrid"></div>
 </div></section>
 
+<section id="payment" class="py-24 px-5"><div class="max-w-7xl mx-auto">
+<div class="text-center reveal">
+<p class="text-[#FF5E00] font-bold tracking-[4px] text-sm">PAYMENT & TRUST</p>
+<h2 class="text-4xl md:text-5xl font-black mt-3">Pay Safely. <span class="text-[#FF5E00]">No Fear.</span> 🛡️</h2>
+<p class="text-gray-400 mt-4 max-w-2xl mx-auto">Clear deposit policy, official invoice from Lexi, receipt and Order ID tracking on every project.</p>
+</div>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
+<div class="glow-card rounded-3xl p-7 reveal">
+<div class="text-5xl">🏦</div>
+<h3 class="font-black text-xl mt-5">Bank Transfer</h3>
+<p class="text-[#FF5E00] font-bold text-sm mt-1">Nigeria • NGN ₦ • Choose Any</p>
+<div class="bank-box mt-4 text-sm">
+<p class="font-black">OPay</p>
+<p class="text-gray-400">David Bamidele</p>
+<div class="flex justify-between items-center mt-2"><b class="tracking-wider">9132142781</b><button class="copy-btn" onclick="copyAccount('9132142781',this)">COPY</button></div>
+</div>
+<div class="bank-box mt-3 text-sm">
+<p class="font-black">First Bank of Nigeria</p>
+<p class="text-gray-400">Jeffrey Okwara</p>
+<div class="flex justify-between items-center mt-2"><b class="tracking-wider">3055733509</b><button class="copy-btn" onclick="copyAccount('3055733509',this)">COPY</button></div>
+</div>
+<p class="text-xs text-gray-500 mt-3">Use your Order ID as transfer narration.</p>
+</div>
+<div class="glow-card rounded-3xl p-7 reveal">
+<div class="text-5xl">🌍</div>
+<h3 class="font-black text-xl mt-5">USD Payment</h3>
+<p class="text-[#FF5E00] font-bold text-sm mt-1">International • USD $</p>
+<p class="text-gray-400 text-sm mt-3">Outside Nigeria? Contact us on WhatsApp for USD payment details and your USD invoice.</p>
+<a href="https://wa.me/2347049186330?text=Hi%20Beluxe,%20please%20send%20me%20USD%20payment%20details" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full mt-5 text-sm">💬 Get USD Details</a>
+</div>
+<div class="glow-card rounded-3xl p-7 reveal border-[#FF5E00]">
+<div class="text-5xl">💳</div>
+<h3 class="font-black text-xl mt-5">70% Deposit Policy</h3>
+<p class="text-[#FF5E00] font-bold text-sm mt-1">Start Safe • Pay Balance Later</p>
+<p class="text-gray-400 text-sm mt-3"><b class="text-white">70% deposit</b> to start your project.<br><b class="text-white">30% balance</b> after you review and approve, before final delivery.</p>
+</div>
+<div class="glow-card rounded-3xl p-7 reveal">
+<div class="text-5xl">🧾</div>
+<h3 class="font-black text-xl mt-5">Invoice + Receipt</h3>
+<p class="text-[#FF5E00] font-bold text-sm mt-1">Proof on Every Payment</p>
+<p class="text-gray-400 text-sm mt-3">Lexi gives you an <b class="text-white">official invoice instantly</b> after ordering. Send payment screenshot on WhatsApp, we confirm and issue your receipt.</p>
+</div>
+</div>
+
+<div class="glow-card rounded-3xl p-7 md:p-9 mt-8 reveal">
+<h3 class="font-black text-2xl text-center">How Payment Works</h3>
+<div class="grid md:grid-cols-4 gap-6 mt-8 text-center text-sm">
+<div><div class="w-12 h-12 mx-auto bg-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">1</div><p class="font-bold mt-3">Order with Lexi</p><p class="text-gray-400 mt-1">Get Order ID + official invoice instantly</p></div>
+<div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">2</div><p class="font-bold mt-3">Pay 70% Deposit</p><p class="text-gray-400 mt-1">Transfer to OPay or First Bank, narration = Order ID</p></div>
+<div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">3</div><p class="font-bold mt-3">Send Screenshot</p><p class="text-gray-400 mt-1">WhatsApp proof, we confirm + receipt + start designing</p></div>
+<div><div class="w-12 h-12 mx-auto bg-[#25D366] rounded-full flex items-center justify-center font-black text-lg">4</div><p class="font-bold mt-3">30% + Delivery</p><p class="text-gray-400 mt-1">Approve preview, pay balance, get final files</p></div>
+</div>
+<div class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-5 mt-8 text-sm text-center">
+⚠️ <b>Stay safe:</b> Only pay to <b>【entity-OPay¦canonical_name=OPay】 9132142781 (David Bamidele)</b> or <b>First Bank 3055733509 (Jeffrey Okwara)</b>. If anyone sends different details, confirm on WhatsApp <b>+234 704 918 6330</b> first.
+</div>
+<div class="flex flex-wrap justify-center gap-4 mt-8">
+<button onclick="toggleLexi();setTimeout(()=>{document.getElementById('chatInput').value='Order Now';sendChat();},300)" class="btn-orange px-8 py-4 rounded-full font-bold">Order & Get Invoice with Lexi →</button>
+<a href="https://wa.me/2347049186330?text=Hi%20Beluxe,%20I%20just%20paid%20my%2070%25%20deposit,%20here%20is%20my%20screenshot" target="_blank" class="bg-[#25D366] text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition">💬 Send Payment Screenshot</a>
+</div>
+</div>
+</div></section>
+
 <section id="track" class="py-24 px-5 bg-[#111]"><div class="max-w-3xl mx-auto">
 <div class="text-center reveal">
 <img src="logo.png" class="w-16 h-16 rounded-full object-cover mx-auto border-2 border-[#FF5E00]" onerror="this.style.display='none'">
@@ -230,6 +296,7 @@ s0.parentNode.insertBefore(s1,s0);
 <p><i class="fa-solid fa-envelope text-[#FF5E00] mr-3"></i><a href="mailto:beluxecreatives@gmail.com">beluxecreatives@gmail.com</a></p>
 <p><i class="fa-solid fa-phone text-[#FF5E00] mr-3"></i><a href="tel:+2347049186330">+234 704 918 6330</a> | <a href="tel:+2348089316506">+234 808 931 6506</a></p>
 <p><i class="fa-solid fa-location-dot text-[#FF5E00] mr-3"></i>Amuwo Odofin, Lagos, Nigeria</p>
+<p><i class="fa-solid fa-shield-halved text-[#FF5E00] mr-3"></i>70% deposit • OPay & First Bank • USD via WhatsApp</p>
 </div>
 <iframe class="w-full h-64 rounded-3xl mt-8 border" loading="lazy" src="https://www.google.com/maps?q=Amuwo+Odofin,+Lagos,+Nigeria&output=embed"></iframe>
 </div>
@@ -280,11 +347,22 @@ s0.parentNode.insertBefore(s1,s0);
 <button onclick="toggleLexi()" class="flex items-center gap-2 bg-black border-2 border-[#FF5E00] text-white pl-2 pr-5 py-2 rounded-full font-bold shadow-[0_0_25px_rgba(255,94,0,.6)] hover:scale-105 transition">
 <span class="w-10 h-10 bg-[#FF5E00] rounded-full flex items-center justify-center text-lg">💬</span> Chat with Lexi
 </button>
-<a href="https://wa.me/2347049186330?text=Hi%20Beluxe%20Creatives,%20I%20came%20from%20your%20website" target="_blank" class="whatsapp-pulse w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center text-3xl text-white hover:scale-110 transition"><i class="fa-brands fa-【entity-whatsapp¦canonical_name=WhatsApp】"></i></a>
+<a href="https://wa.me/2347049186330?text=Hi%20Beluxe%20Creatives,%20I%20came%20from%20your%20website" target="_blank" class="whatsapp-pulse w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center text-3xl text-white hover:scale-110 transition"><i class="fa-brands fa-whatsapp"></i></a>
 </div>
 
 <script>
 const SHEET_ID="1oxTEyslp3rQhLDV-bBzZ_3u-eVx9jDWVKuJ-fmO9YQo";
+function copyAccount(num,btn){
+  navigator.clipboard.writeText(num).then(()=>{const old=btn.innerText;btn.innerText='COPIED ✓';setTimeout(()=>btn.innerText=old,1500);}).catch(()=>{prompt('Copy account number:',num);});
+}
+function bankInvoiceHTML(id){
+ return `<div class="bank-box mt-3">
+  <p class="font-black text-[#FF5E00] text-xs tracking-widest">🏦 PAY 70% DEPOSIT TO ANY:</p>
+  <p class="mt-3"><b>1. OPay</b><br>David Bamidele<br><b class="tracking-wider">9132142781</b> <button class="copy-btn" onclick="copyAccount('9132142781',this)">COPY</button></p>
+  <p class="mt-3"><b>2. First Bank of Nigeria</b><br>Jeffrey Okwara<br><b class="tracking-wider">3055733509</b> <button class="copy-btn" onclick="copyAccount('3055733509',this)">COPY</button></p>
+  <p class="text-xs text-gray-400 mt-3">Narration: <b class="text-white">${id}</b><br>🌍 USD? Contact WhatsApp for USD details.</p>
+ </div>`;
+}
 async function sendEmail(subject,message,replyTo=""){
  const res=await fetch("https://formsubmit.co/ajax/beluxecreatives@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:subject,_template:"table",_captcha:"false",email:replyTo||"beluxecreatives@gmail.com",message:message})});
  if(!res.ok)throw new Error("Send failed");return res.json();
@@ -313,7 +391,8 @@ const PRICING=[
 const FAQS=[
 ["How long does a project take?","Graphics: 2-5 days. Websites: 7-14 days. Video/Motion: 3-7 days. Branding: 7-10 days."],
 ["How many revisions do I get?","Starter: 2 revisions. Growth/Pro & Enterprise: generous revisions until satisfied."],
-["How do I pay?","Bank transfer (NGN) & international (USD). 50-70% deposit to start, balance on delivery."],
+["How do I pay? Is it safe?","70% deposit to start, 30% after approval before final delivery. Transfer to OPay 9132142781 (David Bamidele) or First Bank 3055733509 (Jeffrey Okwara). USD clients contact WhatsApp for details. Lexi gives you an official invoice instantly, receipt after payment confirmation."],
+["Do I pay 100% upfront?","No. 70% deposit starts your project, 30% balance only after you review and approve."],
 ["How do I track my order?","Scroll to Track Order, enter your Order ID from Lexi e.g. BLX-2026-4910."],
 ["Do you deliver printing nationwide?","Yes, delivery across Nigeria."]];
 
@@ -325,7 +404,7 @@ renderPortfolio();
 document.querySelectorAll('.filter-btn').forEach(b=>b.onclick=()=>setFilter(b.dataset.filter));
 document.getElementById('testimonials').innerHTML=[["Adaeze O.","Boutique Owner, Lekki","Beluxe rebuilt my brand and sales doubled in 2 months!"],["Tunde A.","Real Estate, Festac","Our website and flyers now look international."],["Sarah M.","Content Creator, UK","Their video editing took my channel to another level."]].map(t=>`<div class="glow-card rounded-3xl p-6"><div class="text-[#FF5E00]">★★★★★</div><p class="text-gray-300 mt-3">"${t[2]}"</p><p class="font-bold mt-4">${t[0]} <span class="text-gray-500 font-normal text-sm">• ${t[1]}</span></p></div>`).join('');
 let currency='NGN';
-function renderPricing(){document.getElementById('pricingGrid').innerHTML=PRICING.map(p=>`<div class="glow-card rounded-3xl p-8 relative ${p.pop?'border-[#FF5E00]':''}">${p.pop?'<span class="absolute -top-3 left-6 bg-[#FF5E00] text-white text-xs font-black px-3 py-1 rounded-full">MOST POPULAR</span>':''}<h3 class="font-black text-xl">${p.name}</h3><p class="text-gray-400 text-sm">${p.desc}</p><p class="text-4xl font-black mt-5">${currency==='NGN'?'₦'+p.ngn.toLocaleString():'$'+p.usd}<span class="text-sm text-gray-500 font-normal"> /from</span></p><ul class="mt-6 space-y-3 text-sm">${p.features.map(f=>`<li><span class="text-[#FF5E00] mr-2">✓</span>${f}</li>`).join('')}</ul><button onclick="orderService('${p.name} Package')" class="btn-orange w-full py-3.5 rounded-full font-bold mt-7">Choose ${p.name}</button></div>`).join('');}
+function renderPricing(){document.getElementById('pricingGrid').innerHTML=PRICING.map(p=>`<div class="glow-card rounded-3xl p-8 relative ${p.pop?'border-[#FF5E00]':''}">${p.pop?'<span class="absolute -top-3 left-6 bg-[#FF5E00] text-white text-xs font-black px-3 py-1 rounded-full">MOST POPULAR</span>':''}<h3 class="font-black text-xl">${p.name}</h3><p class="text-gray-400 text-sm">${p.desc}</p><p class="text-4xl font-black mt-5">${currency==='NGN'?'₦'+p.ngn.toLocaleString():'$'+p.usd}<span class="text-sm text-gray-500 font-normal"> /from</span></p><p class="text-xs text-[#FF5E00] font-bold mt-2">70% deposit: ${currency==='NGN'?'₦'+Math.round(p.ngn*0.7).toLocaleString():'$'+Math.round(p.usd*0.7)} to start • 30% on delivery</p><ul class="mt-6 space-y-3 text-sm">${p.features.map(f=>`<li><span class="text-[#FF5E00] mr-2">✓</span>${f}</li>`).join('')}</ul><button onclick="orderService('${p.name} Package')" class="btn-orange w-full py-3.5 rounded-full font-bold mt-7">Choose ${p.name}</button></div>`).join('');}
 function setCurrency(c){currency=c;document.getElementById('ngnBtn').className='px-6 py-2 rounded-full font-bold text-white '+(c==='NGN'?'bg-[#FF5E00]':'');document.getElementById('usdBtn').className='px-6 py-2 rounded-full font-bold text-white '+(c==='USD'?'bg-[#FF5E00]':'');renderPricing();}
 renderPricing();
 document.getElementById('faqList').innerHTML=FAQS.map(f=>`<div class="faq-item glow-card rounded-2xl"><button class="w-full flex justify-between p-5 font-bold text-left" onclick="this.parentElement.classList.toggle('open')">${f[0]}<span class="faq-icon text-[#FF5E00] text-2xl transition">+</span></button><div class="faq-content"><p class="px-5 pb-5 text-gray-400 text-sm">${f[1]}</p></div></div>`).join('');
@@ -342,7 +421,6 @@ try{await sendEmail('New Quote Request - Beluxe Creatives',`Name: ${qName.value}
 msg.innerHTML='✅ <b>Success!</b> Sent to beluxecreatives@gmail.com. We reply within 24 hours.';msg.className='text-sm mt-4 text-center text-green-400';e.target.reset();}
 catch(err){msg.textContent='Error. Email beluxecreatives@gmail.com or call +234 704 918 6330.';msg.className='text-sm mt-4 text-center text-red-400';}};
 
-/* ORDER TRACKING - GOOGLE SHEET */
 async function fetchOrderFromSheet(id){
   const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&_=${Date.now()}`;
   const res=await fetch(url);
@@ -419,7 +497,7 @@ function connectToRep(){
 }
 function showQuick(list){
  const q=document.getElementById('quickReplies');
- const items=list||["💰 See Pricing","🧮 Price Calculator","🛒 Order Now","📦 Track Order","📅 Book Consultation","🖼️ Show Portfolio","❓ FAQ","💬 WhatsApp","👤 Talk to Representative"];
+ const items=list||["💰 See Pricing","🧮 Price Calculator","🛒 Order Now","📦 Track Order","💳 Payment Policy","📅 Book Consultation","🖼️ Show Portfolio","💬 WhatsApp","👤 Talk to Representative"];
  q.innerHTML=items.map(i=>`<button class="quick-btn" onclick="quickSend(this.innerText)">${i}</button>`).join('');
 }
 function quickSend(text){document.getElementById('chatInput').value=text.replace(/^[^\w]+/,'').trim();sendChat();}
@@ -464,32 +542,44 @@ async function lexiReply(text){
  if(/how.*work|process|steps/.test(t))return `📝 <b>Step 1:</b> Book/Order<br>🎨 <b>Step 2:</b> We Design<br>👀 <b>Step 3:</b> You Review<br>🚀 <b>Step 4:</b> Delivery<br><br>You can track with your Order ID anytime.`;
  if(/how long|turnaround/.test(t))return `⏱️ Graphics: 2-5 days<br>💻 Website: 7-14 days<br>🎬 Video/Motion: 3-7 days<br>💎 Branding: 7-10 days`;
  if(/revision/.test(t))return `✏️ Starter: 2 revisions. Growth/Pro & Enterprise: generous revisions.`;
- if(/pay|payment|deposit/.test(t))return `💳 Bank transfer (NGN) & USD. <b>50-70% deposit</b> to start, balance on delivery.`;
+ if(/pay|payment|deposit|bank|transfer|usd|invoice|receipt|account/.test(t))return `🛡️ <b>Payment Policy</b><br><br>💳 <b>70% deposit</b> to start, <b>30% balance</b> after approval<br>🧾 Official invoice from me instantly after ordering, receipt after confirmation<br>${bankInvoiceHTML('Your Order ID')}<br>After paying, send screenshot on WhatsApp for confirmation ✅<br><br>Want to start? Tap <b>Order Now</b> 👇`;
  if(/faq/.test(t))return `❓ Ask: "How long?", "How do I pay?", "How does it work?", "How much?"`;
- if(/price|cost|how much|pricing|package/.test(t))return `💰 Starter: ₦75,000 / $50<br>🟠 Growth/Pro: ₦250,000 / $165 ⭐<br>🟠 Enterprise: ₦750,000 / $500<br><br>Tap <b>🧮 Calculator</b> for exact estimate.`;
+ if(/price|cost|how much|pricing|package/.test(t))return `💰 Starter: ₦75,000 / $50<br>🟠 Growth/Pro: ₦250,000 / $165 ⭐<br>🟠 Enterprise: ₦750,000 / $500<br><br>🛡️ 70% deposit to start, 30% on delivery.<br>Tap <b>🧮 Calculator</b> for exact estimate.`;
  if(/service|what.*do|offer/.test(t))return `🎨 1. Graphics<br>2. Web<br>3. Video<br>4. Motion<br>5. Branding<br>6. Printing`;
- if(/logo|flyer|graphic/.test(t))return `🎨 Graphics from ₦15,000 flyer / ₦50,000 logo.`;
- if(/web|website/.test(t))return `💻 Websites from ₦180,000, e-commerce from ₦350,000.`;
- if(/video|reel|motion/.test(t))return `🎬 Video from ₦30,000, motion from ₦60,000.`;
- if(/brand/.test(t))return `💎 Full branding from ₦150,000.`;
+ if(/logo|flyer|graphic/.test(t))return `🎨 Graphics from ₦15,000 flyer / ₦50,000 logo. 70% deposit to start.`;
+ if(/web|website/.test(t))return `💻 Websites from ₦180,000, e-commerce from ₦350,000. 70% deposit to start.`;
+ if(/video|reel|motion/.test(t))return `🎬 Video from ₦30,000, motion from ₦60,000. 70% deposit to start.`;
+ if(/brand/.test(t))return `💎 Full branding from ₦150,000. 70% deposit to start.`;
  if(/print|shirt|merch/.test(t))return `👕 Printing & merch, nationwide delivery.`;
  if(/contact|phone|email|location|where/.test(t))return `📧 beluxecreatives@gmail.com<br>📱 +234 704 918 6330<br>📍 Amuwo Odofin, Lagos`;
  if(/hello|hi|hey|good/.test(t))return `Hello! 👋 Welcome to <b>Beluxe Creatives</b>. What would you like to create today?`;
  if(/thank/.test(t))return `You're welcome! 🧡`;
- return `I can help 🧡 Try <b>Calculator</b>, <b>Show Portfolio</b>, <b>Track Order</b>, or <b>Order Now</b>.`;
+ return `I can help 🧡 Try <b>Calculator</b>, <b>Payment Policy</b>, <b>Show Portfolio</b>, <b>Track Order</b>, or <b>Order Now</b>.`;
 }
 async function handleOrder(text){
  if(step===1){data.name=text;step=2;return `Nice to meet you <b>${text}</b>! <b>Step 2 of 4:</b> Phone + Email?`;}
  if(step===2){data.contact=text;step=3;showQuick(["1. Graphics","2. Web","3. Video","4. Motion","5. Branding","6. Printing"]);return `<b>Step 3 of 4:</b> Which service? Reply 1-6`;}
- if(step===3){const m={'1':'Graphics Design','2':'Web Creation','3':'Video Editing','4':'Motion Graphics','5':'Brand Strategy & Identity','6':'Printing & Merchandising'};data.service=m[text.trim()[0]]||text;step=4;return `<b>Step 4 of 4:</b> Describe your project + budget.`;}
+ if(step===3){const m={'1':'Graphics Design','2':'Web Creation','3':'Video Editing','4':'Motion Graphics','5':'Brand Strategy & Identity','6':'Printing & Merchandising'};data.service=m[text.trim()[0]]||text;step=4;return `<b>Step 4 of 4:</b> Describe your project + agreed total price/budget.`;}
  if(step===4){data.brief=text;flow=null;const id='BLX-2026-'+Math.floor(1000+Math.random()*9000);
-  sendEmail(`New Order ${id} - ${data.service}`,`ORDER ID: ${id}\nName: ${data.name}\nContact: ${data.contact}\nService: ${data.service}\nBrief: ${data.brief}`).catch(()=>{});
-  return `<div class="bg-black border border-[#FF5E00] rounded-2xl p-4"><p class="text-[#FF5E00] font-black text-xs">🧾 BELUXE ORDER RECEIPT</p><p class="mt-3"><b>Order ID:</b> ${id}</p><p><b>Name:</b> ${data.name}</p><p><b>Service:</b> ${data.service}</p><p class="text-green-400 font-bold mt-3">✅ Received</p></div><br>Save your Order ID <b>${id}</b> — track it anytime in <b>Track Order</b> 📦`;}
+  sendEmail(`New Order ${id} - ${data.service}`,`ORDER ID: ${id}\nName: ${data.name}\nContact: ${data.contact}\nService: ${data.service}\nBrief/Budget: ${data.brief}\n\nCustomer was shown invoice with 【entity-OPay¦canonical_name=OPay】 + First Bank, 70% deposit.`).catch(()=>{});
+  return `<div class="bg-black border-2 border-[#FF5E00] rounded-2xl p-4">
+   <div class="flex items-center gap-3"><img src="logo.png" class="w-10 h-10 rounded-full object-cover" onerror="this.style.display='none'"><div><p class="text-[#FF5E00] font-black text-xs tracking-widest">🧾 BELUXE OFFICIAL INVOICE</p><p class="text-xs text-gray-400">Beluxe Creatives, Lagos</p></div></div>
+   <p class="mt-4"><b>Order ID:</b> ${id}</p>
+   <p><b>Name:</b> ${data.name}</p>
+   <p><b>Service:</b> ${data.service}</p>
+   <p><b>Project:</b> ${data.brief}</p>
+   <p class="mt-3 bg-orange-500/10 border border-orange-500/30 rounded-xl p-3"><b>Deposit Due:</b> 70% of agreed total<br><b>Balance:</b> 30% after approval, before delivery</p>
+   ${bankInvoiceHTML(id)}
+   <p class="text-green-400 font-bold mt-3">✅ Status: Received</p>
+  </div>
+  <br>📸 Screenshot this invoice for your records.<br><br>
+  <a href="https://wa.me/2347049186330?text=Hi%20Beluxe,%20I%20just%20paid%2070%25%20deposit%20for%20order%20${id},%20here%20is%20my%20screenshot" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">💬 Send Payment Screenshot →</a>
+  <br><br>After we confirm, you'll get your <b>receipt</b> and tracking starts 📦`;}
 }
 async function handleCalc(text){
  const prices={'1':['Graphics Design',15000,'Flyer ₦15k / Logo ₦50k'],'2':['Web Creation',180000,'Landing ₦180k / E-commerce ₦350k+'],'3':['Video Editing',30000,'Reel ₦30k / Commercial ₦80k+'],'4':['Motion Graphics',60000,'Logo Reveal ₦60k / Explainer ₦120k+'],'5':['Branding',150000,'Full Brand ₦150k+'],'6':['Printing',25000,'From ₦25k']};
  if(step===1){const p=prices[text.trim()[0]];if(!p)return `Reply 1-6 please.`;data.service=p[0];data.base=p[1];step=2;showQuick(["Basic","Standard","Premium"]);return `<b>${p[0]}</b><br>${p[2]}<br><br>Basic, Standard, or Premium?`;}
- if(step===2){let mult=/premium/i.test(text)?2.2:/standard/i.test(text)?1.5:1;data.estimate=Math.round(data.base*mult/1000)*1000;step=3;showQuick(["Yes, Order Now","Book Consultation","No thanks"]);return `🧮 <b>Estimate: ₦${data.estimate.toLocaleString()} / ~$${Math.round(data.estimate/1500)}</b><br><br>Want to lock this in?`;}
+ if(step===2){let mult=/premium/i.test(text)?2.2:/standard/i.test(text)?1.5:1;data.estimate=Math.round(data.base*mult/1000)*1000;step=3;showQuick(["Yes, Order Now","Book Consultation","No thanks"]);return `🧮 <b>Estimate: ₦${data.estimate.toLocaleString()} / ~$${Math.round(data.estimate/1500)}</b><br>🛡️ 70% deposit: <b>₦${Math.round(data.estimate*0.7).toLocaleString()}</b><br>30% balance: ₦${Math.round(data.estimate*0.3).toLocaleString()}<br><br>Want to lock this in?`;}
  if(step===3){flow=null;if(/book/i.test(text)){flow='book';step=1;data={};return `📅 What's your full name?`;}if(/yes|order/i.test(text)){flow='order';step=1;data={};return `Perfect! What's your full name?`;}return `No problem 🧡`;}
 }
 async function handleBook(text){
