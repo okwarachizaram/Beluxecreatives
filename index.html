@@ -361,11 +361,46 @@ function bankInvoiceHTML(id){
   <p class="text-xs text-gray-400 mt-3">Narration: <b class="text-white">${id}</b><br>🌍 USD? Contact WhatsApp for USD details.</p>
  </div>`;
 }
-async function postToFormSubmit(payload){
- const res=await fetch("https://formsubmit.co/ajax/beluxecreatives@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
- const result=await res.json().catch(()=>({}));
- if(!res.ok||result.success===false||result.success==="false")throw new Error(result.message||("HTTP "+res.status));
- return result;
+function postToFormSubmit(payload){
+ return new Promise((resolve,reject)=>{
+  try{
+   const iframe=document.createElement('iframe');
+   iframe.name='beluxeMailFrame'+Date.now();
+   iframe.style.display='none';
+   document.body.appendChild(iframe);
+
+   const form=document.createElement('form');
+   form.method='POST';
+   form.action='https://formsubmit.co/beluxecreatives@gmail.com';
+   form.target=iframe.name;
+   form.style.display='none';
+
+   const fields={...payload,_captcha:'false'};
+   Object.keys(fields).forEach(key=>{
+     const input=document.createElement('input');
+     input.type='hidden';
+     input.name=key;
+     input.value=fields[key];
+     form.appendChild(input);
+   });
+
+   document.body.appendChild(form);
+
+   let done=false;
+   const finish=()=>{
+     if(done)return;
+     done=true;
+     setTimeout(()=>{form.remove();iframe.remove();},500);
+     resolve({success:true});
+   };
+
+   iframe.onload=()=>setTimeout(finish,800);
+   form.submit();
+   setTimeout(finish,4000);
+  }catch(e){
+   reject(e);
+  }
+ });
 }
 async function sendEmail(subject,message,customerName,customerEmail){
  return postToFormSubmit({_subject:subject,_template:"table",_captcha:"false",_cc:customerEmail,name:customerName,email:customerEmail,message:message});
