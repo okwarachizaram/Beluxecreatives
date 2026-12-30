@@ -8,6 +8,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script async defer src="//assets.pinterest.com/js/pinit.js"></script>
 <script>tailwind.config={theme:{extend:{colors:{matte:'#0A0A0A',electric:'#FF5E00'},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
 <style>
 html{scroll-behavior:smooth}body{background:#0A0A0A;color:#fff;font-family:Inter,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
@@ -19,7 +20,7 @@ html{scroll-behavior:smooth}body{background:#0A0A0A;color:#fff;font-family:Inter
 .filter-btn.active{background:#FF5E00;color:#fff;border-color:#FF5E00}
 .faq-content{max-height:0;overflow:hidden;transition:max-height .4s ease}.faq-item.open .faq-content{max-height:300px}.faq-item.open .faq-icon{transform:rotate(45deg)}
 @keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.whatsapp-pulse{animation:pulseGreen 2s infinite}
+.【entity-whatsapp¦canonical_name=WhatsApp】-pulse{animation:pulseGreen 2s infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.floaty{animation:floaty 3s ease-in-out infinite}
 .chat-scroll::-webkit-scrollbar{width:5px}.chat-scroll::-webkit-scrollbar-thumb{background:#FF5E00;border-radius:10px}
 input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{border-color:#FF5E00!important;box-shadow:0 0 0 3px rgba(255,94,0,.2)}
@@ -50,6 +51,9 @@ body.light footer{color:#666}
 .track-bar span{display:block;height:100%;background:#FF5E00;border-radius:99px;transition:width 1s ease}
 .bank-box{background:rgba(255,94,0,.07);border:1px solid rgba(255,94,0,.35);border-radius:16px;padding:14px}
 .copy-btn{background:#FF5E00;color:#fff;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px}
+.pin-badge{position:absolute;top:14px;right:14px;background:#E60023;color:#fff;font-weight:800;font-size:12px;padding:7px 12px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#pinBoardWrap{display:flex;justify-content:center;min-height:420px}
+#pinBoardWrap iframe{max-width:100%!important;border-radius:18px}
 </style>
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -170,7 +174,8 @@ s0.parentNode.insertBefore(s1,s0);
 </div></section>
 
 <section id="portfolio" class="py-24 px-5 bg-white text-black"><div class="max-w-7xl mx-auto">
-<div class="text-center reveal"><p class="text-[#FF5E00] font-bold tracking-[4px] text-sm">OUR WORK</p><h2 class="text-4xl md:text-5xl font-black mt-3">Selected Portfolio</h2></div>
+<div class="text-center reveal"><p class="text-[#FF5E00] font-bold tracking-[4px] text-sm">OUR WORK • LIVE FROM PINTEREST</p><h2 class="text-4xl md:text-5xl font-black mt-3">Selected Portfolio</h2>
+<p class="text-gray-500 mt-4">👆 Tap any card to see our real work on Pinterest, updated live</p></div>
 <div class="flex flex-wrap justify-center gap-3 mt-10">
 <button data-filter="all" class="filter-btn active border border-gray-300 px-5 py-2 rounded-full font-semibold text-sm">All</button>
 <button data-filter="graphics" class="filter-btn border border-gray-300 px-5 py-2 rounded-full font-semibold text-sm">Graphics</button>
@@ -180,6 +185,9 @@ s0.parentNode.insertBefore(s1,s0);
 <button data-filter="print" class="filter-btn border border-gray-300 px-5 py-2 rounded-full font-semibold text-sm">Print</button>
 </div>
 <div id="portfolioGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10"></div>
+<div class="text-center mt-10">
+<a href="https://www.pinterest.com/beluxecreatives/" target="_blank" class="inline-block bg-[#E60023] text-white font-bold px-8 py-4 rounded-full hover:scale-105 transition">📌 Follow @beluxecreatives on Pinterest</a>
+</div>
 </div></section>
 
 <section id="about" class="py-24 px-5"><div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
@@ -215,7 +223,7 @@ s0.parentNode.insertBefore(s1,s0);
 <h3 class="font-black text-xl mt-5">Bank Transfer</h3>
 <p class="text-[#FF5E00] font-bold text-sm mt-1">Nigeria • NGN ₦ • Choose Any</p>
 <div class="bank-box mt-4 text-sm">
-<p class="font-black">【entity-OPay¦canonical_name=OPay】</p>
+<p class="font-black"> 【entity-OPay¦canonical_name=OPay】</p>
 <p class="text-gray-400">David Bamidele</p>
 <div class="flex justify-between items-center mt-2"><b class="tracking-wider">9132142781</b><button class="copy-btn" onclick="copyAccount('9132142781',this)">COPY</button></div>
 </div>
@@ -250,7 +258,7 @@ s0.parentNode.insertBefore(s1,s0);
 <h3 class="font-black text-2xl text-center">How Payment Works</h3>
 <div class="grid md:grid-cols-4 gap-6 mt-8 text-center text-sm">
 <div><div class="w-12 h-12 mx-auto bg-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">1</div><p class="font-bold mt-3">Order with Lexi</p><p class="text-gray-400 mt-1">Get Order ID + official invoice in chat and by email</p></div>
-<div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">2</div><p class="font-bold mt-3">Pay 70% Deposit</p><p class="text-gray-400 mt-1">Transfer to 【entity-OPay¦canonical_name=OPay】 or First Bank, narration = Order ID</p></div>
+<div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">2</div><p class="font-bold mt-3">Pay 70% Deposit</p><p class="text-gray-400 mt-1">Transfer to OPay or First Bank, narration = Order ID</p></div>
 <div><div class="w-12 h-12 mx-auto bg-black border-2 border-[#FF5E00] rounded-full flex items-center justify-center font-black text-lg">3</div><p class="font-bold mt-3">Send Screenshot</p><p class="text-gray-400 mt-1">WhatsApp proof, we confirm + receipt + start designing</p></div>
 <div><div class="w-12 h-12 mx-auto bg-[#25D366] rounded-full flex items-center justify-center font-black text-lg">4</div><p class="font-bold mt-3">30% + Delivery</p><p class="text-gray-400 mt-1">Approve preview, pay balance, get final files</p></div>
 </div>
@@ -325,8 +333,26 @@ s0.parentNode.insertBefore(s1,s0);
 </div>
 <button class="absolute top-6 right-6 text-3xl text-white">✕</button></div>
 
-<div id="lightbox" class="fixed inset-0 bg-black/95 z-[100] hidden items-center justify-center p-5" onclick="this.classList.add('hidden');this.classList.remove('flex')">
-<img id="lightboxImg" class="max-h-[85vh] rounded-2xl shadow-[0_0_40px_rgba(255,94,0,.5)]"></div>
+<div id="pinModal" class="fixed inset-0 bg-black/95 z-[110] hidden items-center justify-center p-3 md:p-6" onclick="closePinterest()">
+<div class="w-full max-w-4xl max-h-[94vh] overflow-y-auto chat-scroll bg-[#111] border border-orange-500/40 rounded-3xl text-white" onclick="event.stopPropagation()">
+<div class="sticky top-0 bg-black/95 backdrop-blur p-5 flex items-center gap-3 border-b border-white/10 z-10 rounded-t-3xl">
+<span class="w-11 h-11 bg-[#E60023] rounded-full flex items-center justify-center text-xl shrink-0">📌</span>
+<div class="flex-1 min-w-0">
+<h3 id="pinTitle" class="font-black text-lg md:text-xl truncate">Beluxe Portfolio</h3>
+<p class="text-xs text-gray-400">Live from Pinterest @beluxecreatives • Scroll to see our work</p>
+</div>
+<button onclick="closePinterest()" class="text-2xl shrink-0">✕</button>
+</div>
+<div class="p-4 md:p-6">
+<div id="pinBoardWrap"><p class="text-gray-400 py-16">Loading our work from Pinterest...</p></div>
+<div class="flex flex-col sm:flex-row gap-3 mt-6">
+<button id="pinOrderBtn" class="btn-orange flex-1 py-4 rounded-full font-black">🧡 I Want Something Like This →</button>
+<a id="pinOpenBtn" href="#" target="_blank" class="flex-1 text-center bg-[#E60023] text-white py-4 rounded-full font-black hover:scale-[1.02] transition">📌 Open Full Board on Pinterest</a>
+</div>
+<p class="text-xs text-gray-500 text-center mt-4">Board not loading? Tap the red Pinterest button above.</p>
+</div>
+</div>
+</div>
 
 <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
@@ -353,6 +379,39 @@ s0.parentNode.insertBefore(s1,s0);
 <script>
 const SHEET_ID="1oxTEyslp3rQhLDV-bBzZ_3u-eVx9jDWVKuJ-fmO9YQo";
 const MAIL_URL="https://script.google.com/macros/s/AKfycbyZoKU9X-BcrNbVRf5uCCwg2LP85tjq4ktov_-ojyqWqdQh_6wxZY8mlnwH9wR80Wfn/exec";
+const PIN_BOARDS={
+ graphics:{title:"Beluxe Graphics",service:"Graphics Design",board:"https://www.pinterest.com/beluxecreatives/beluxe-graphics/",share:"https://pin.it/QaU9OMA2J"},
+ web:{title:"Beluxe Web Design",service:"Web Creation",board:"https://www.pinterest.com/beluxecreatives/beluxe-web-design/",share:"https://pin.it/2zIVrZbZp"},
+ video:{title:"Beluxe Video & Motion",service:"Video Editing",board:"https://www.pinterest.com/beluxecreatives/beluxe-video-motion/",share:"https://pin.it/38ssxutIz"},
+ branding:{title:"Beluxe Branding",service:"Brand Strategy & Identity",board:"https://www.pinterest.com/beluxecreatives/beluxe-branding/",share:"https://pin.it/3kebekH4j"},
+ print:{title:"Beluxe Printing",service:"Printing & Merchandising",board:"https://www.pinterest.com/beluxecreatives/beluxe-printing/",share:"https://pin.it/1hpH9W6UE"}
+};
+let currentPinCat='graphics';
+function openPinterest(cat){
+ currentPinCat=cat;
+ const b=PIN_BOARDS[cat];if(!b)return;
+ document.getElementById('pinTitle').innerText=b.title;
+ document.getElementById('pinOpenBtn').href=b.share;
+ document.getElementById('pinOrderBtn').onclick=()=>{
+   closePinterest();
+   const sel=document.getElementById('qService');
+   [...sel.options].forEach(o=>{if(o.text===b.service)sel.value=o.text;});
+   document.getElementById('qDetails').value=`Hi Beluxe, I saw your ${b.title} portfolio on Pinterest and I want something like that. `;
+   document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+ };
+ const wrap=document.getElementById('pinBoardWrap');
+ const w=Math.min(window.innerWidth-70,800);
+ wrap.innerHTML=`<a data-pin-do="embedBoard" data-pin-board-width="${w}" data-pin-scale-height="620" data-pin-scale-width="90" href="${b.board}"></a>`;
+ const m=document.getElementById('pinModal');m.classList.remove('hidden');m.classList.add('flex');
+ document.body.style.overflow='hidden';
+ const build=()=>{try{if(window.PinUtils)PinUtils.build();}catch(e){}};
+ build();setTimeout(build,600);setTimeout(build,1500);
+}
+function closePinterest(){
+ const m=document.getElementById('pinModal');m.classList.add('hidden');m.classList.remove('flex');
+ document.body.style.overflow='';
+ document.getElementById('pinBoardWrap').innerHTML='';
+}
 function copyAccount(num,btn){
   navigator.clipboard.writeText(num).then(()=>{const old=btn.innerText;btn.innerText='COPIED ✓';setTimeout(()=>btn.innerText=old,1500);}).catch(()=>{prompt('Copy account number:',num);});
 }
@@ -401,7 +460,7 @@ const FAQS=[
 
 document.getElementById('servicesGrid').innerHTML=SERVICES.map(s=>`<div class="glow-card rounded-3xl p-7 reveal"><div class="w-14 h-14 bg-orange-500/10 text-[#FF5E00] rounded-2xl flex items-center justify-center text-2xl"><i class="fa-solid ${s[0]}"></i></div><h3 class="text-xl font-bold mt-5">${s[1]}</h3><p class="text-gray-400 text-sm mt-2">${s[2]}</p><p class="text-[#FF5E00] text-xs font-bold mt-4">${s[3]}</p><button onclick="orderService('${s[1]}')" class="btn-orange px-5 py-2.5 rounded-full text-sm font-bold mt-5">Order Service →</button></div>`).join('');
 document.getElementById('qService').innerHTML='<option value="">Select Service Needed *</option>'+SERVICES.map(s=>`<option>${s[1]}</option>`).join('');
-function renderPortfolio(f='all'){document.getElementById('portfolioGrid').innerHTML=PORTFOLIO.filter(p=>f==='all'||p[0]===f).map(p=>`<div class="glow-card rounded-3xl overflow-hidden cursor-pointer bg-black" onclick="openLightbox('${p[2]}')"><img src="${p[2]}" class="w-full h-60 object-cover hover:scale-105 transition duration-500"><div class="p-5 text-white flex justify-between"><div><span class="text-[#FF5E00] text-xs font-bold uppercase">${p[0]}</span><h3 class="font-bold">${p[1]}</h3></div><span class="text-[#FF5E00] text-xl">↗</span></div></div>`).join('');}
+function renderPortfolio(f='all'){document.getElementById('portfolioGrid').innerHTML=PORTFOLIO.filter(p=>f==='all'||p[0]===f).map(p=>`<div class="glow-card rounded-3xl overflow-hidden cursor-pointer bg-black relative" onclick="openPinterest('${p[0]}')"><img src="${p[2]}" class="w-full h-60 object-cover hover:scale-105 transition duration-500"><span class="pin-badge">📌 View on Pinterest</span><div class="p-5 text-white flex justify-between"><div><span class="text-[#FF5E00] text-xs font-bold uppercase">${PIN_BOARDS[p[0]].title}</span><h3 class="font-bold">${p[1]}</h3><p class="text-xs text-gray-400 mt-1">Tap to see our real work →</p></div><span class="text-[#FF5E00] text-xl">↗</span></div></div>`).join('');}
 function setFilter(f){document.querySelectorAll('.filter-btn').forEach(x=>x.classList.toggle('active',x.dataset.filter===f));renderPortfolio(f);}
 renderPortfolio();
 document.querySelectorAll('.filter-btn').forEach(b=>b.onclick=()=>setFilter(b.dataset.filter));
@@ -414,7 +473,6 @@ document.getElementById('faqList').innerHTML=FAQS.map(f=>`<div class="faq-item g
 document.getElementById('menuBtn').onclick=()=>document.getElementById('mobileMenu').classList.toggle('hidden');
 document.querySelectorAll('#mobileMenu a').forEach(a=>a.onclick=()=>document.getElementById('mobileMenu').classList.add('hidden'));
 function orderService(s){const sel=document.getElementById('qService');[...sel.options].forEach(o=>{if(s.includes(o.text)||o.text.includes(s.split(' ')[0]))sel.value=o.text;});document.getElementById('qDetails').value=`Hi Beluxe, I'm interested in: ${s}. `;document.getElementById('contact').scrollIntoView({behavior:'smooth'});}
-function openLightbox(src){document.getElementById('lightboxImg').src=src;const l=document.getElementById('lightbox');l.classList.remove('hidden');l.classList.add('flex');}
 function openVideo(){const m=document.getElementById('videoModal');m.classList.remove('hidden');m.classList.add('flex');const v=document.getElementById('showreelVideo');v.currentTime=0;v.play().catch(()=>{});}
 function closeVideo(){const v=document.getElementById('showreelVideo');v.pause();const m=document.getElementById('videoModal');m.classList.add('hidden');m.classList.remove('flex');}
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');e.target.querySelectorAll('[data-count]').forEach(el=>{let t=+el.dataset.count,c=0;let i=setInterval(()=>{c+=Math.ceil(t/40);if(c>=t){c=t;clearInterval(i);}el.textContent=c+'+';},30);});}}),{threshold:.12});
@@ -529,13 +587,14 @@ async function lexiReply(text){
   return `I'm so sorry 🙏 Please tap WhatsApp for urgent help so the owner sees it immediately.<br><br><a href="https://wa.me/2347049186330?text=URGENT:%20Hi%20Beluxe,%20I%20need%20urgent%20help" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">💬 WhatsApp Urgent Support →</a>`;}
  if(/representative|talk to.*(human|person|rep|agent|someone|owner|manager)|live chat|real person/.test(t))return connectToRep();
  if(/whatsapp/.test(t))return `Sure! 💬<br><br><a href="https://wa.me/2347049186330?text=Hi%20Beluxe%20Creatives,%20I%20came%20from%20your%20website" target="_blank" class="inline-block bg-[#25D366] text-white font-bold px-5 py-3 rounded-full">Open WhatsApp →</a>`;
- if(/portfolio|show.*(work|example)|samples/.test(t)){
-  let f='all',label='all our work';
-  if(/web|website/.test(t)){f='web';label='Web Creation';}else if(/graphic|logo|flyer/.test(t)){f='graphics';label='Graphics';}
-  else if(/video|motion/.test(t)){f='video';label='Video / Motion';}else if(/brand/.test(t)){f='branding';label='Branding';}
-  else if(/print|merch/.test(t)){f='print';label='Print';}
-  setFilter(f);setTimeout(()=>document.getElementById('portfolio').scrollIntoView({behavior:'smooth'}),400);
-  return `Opening our <b>${label}</b> portfolio 🖼️`;}
+ if(/portfolio|pinterest|show.*(work|example)|samples/.test(t)){
+  let f='graphics',label='Beluxe Graphics';
+  if(/web|website/.test(t)){f='web';label='Beluxe Web Design';}
+  else if(/video|motion/.test(t)){f='video';label='Beluxe Video & Motion';}
+  else if(/brand/.test(t)){f='branding';label='Beluxe Branding';}
+  else if(/print|merch/.test(t)){f='print';label='Beluxe Printing';}
+  setTimeout(()=>openPinterest(f),500);
+  return `Opening our <b>${label}</b> Pinterest portfolio 📌`;}
  if(/calculator|calculate|estimate/.test(t)){flow='calc';step=1;data={};showQuick(["1. Graphics","2. Web","3. Video","4. Motion","5. Branding","6. Printing"]);
   return `🧮 <b>Instant Price Calculator</b><br><br>1. Graphics<br>2. Web<br>3. Video<br>4. Motion<br>5. Branding<br>6. Printing<br><br>Reply with a number.`;}
  if(/book|consultation|appointment/.test(t)){flow='book';step=1;data={};return `📅 <b>Book a Free Consultation</b><br><br>What's your <b>full name</b>?`;}
